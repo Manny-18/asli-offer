@@ -27,13 +27,13 @@ The team is named after George Akerlof, whose "market for lemons" shows that whe
 - Highest on Internshala, 3.2% of its reviews; foundit 2.3%, LinkedIn 1.0%, apna 0.8%, Naukri 0.7%, Indeed 0.6%.
 - Job-scam reviewers give 1.5★ against 4.2★ overall. Half describe fake jobs or recruiters; over a third mention money, a fee or a deposit.
 
-**User test (before/after, 10 people, 29–30 Dec 2026).** Each tester judged four practice messages (two scams, two genuine) alone, then again with AsliOffer.
-- Correct verdicts: 67.5% alone, 65% with AsliOffer, so no improvement yet (McNemar exact p = 1.0).
-- AsliOffer itself scored all four messages correctly (65, 0, 65, 0), yet all 14 wrong answers given with it went against its verdict.
-- 6 of the 8 testers who tried a real message of their own said it got it wrong: 3 missed scams, 3 false alarms.
-- Genuine messages wrongly called scams fell from 7 to 5 of 20.
-- 10% would be "very disappointed" without it (benchmark 40%): no product–market fit yet. Ease of use 3.7/5; 7 of 10 would pay something, 2 of 10 ₹199 or more a year.
-- 8 of 10 testers had received a suspicious job offer; 7 of 10 got theirs by email.
+**User test (before/after, 14 people, 29–30 Dec 2026).** Each tester judged four practice messages (two scams, two genuine) alone, then again with AsliOffer.
+- Correct verdicts: 59% alone, 61% with AsliOffer, so no real improvement yet (McNemar exact p = 1.0).
+- AsliOffer itself scored all four messages correctly (65, 0, 65, 0), yet all 22 wrong answers given with it went against its verdict.
+- 9 of the 12 testers who tried a real message of their own said it got it wrong: 4 missed scams, 5 false alarms.
+- On their own, testers called genuine messages scams 39% of the time (36% with AsliOffer): the lemons problem in action.
+- 14% would be "very disappointed" without it (benchmark 40%): no product–market fit yet. Ease of use 3.8/5; 11 of 14 would pay something, 4 of 14 ₹199 or more a year.
+- 12 of 14 testers had received a suspicious job offer; 11 of 14 got theirs by email.
 
 **What we change next:** check where offers arrive (forward-to-check by email and WhatsApp), a "Report a wrong verdict" button, retune the rules on consented real messages, and record the score each tester saw in the next test.
 
@@ -64,7 +64,7 @@ media/            30-second ad, screenshots
 
 - The instant check spots known warning signs; a low score is not a guarantee, and AsliOffer never calls a message "safe".
 - Reviews show only what happens inside job apps, not the calls and messages that reach students outside them.
-- The user test is small (10 people, mostly MBA students) and used practice messages we wrote.
+- The user test is small (14 people, half of them MBA students) and used practice messages we wrote.
 - AsliOffer never names a company as fraudulent.
 
 ## Team
