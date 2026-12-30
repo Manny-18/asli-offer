@@ -1,0 +1,17 @@
+[
+{"id":"form M1 task","scam":true,"text":"Hello, ShopKart partner hiring for part time online job. Give 5-star ratings to products and get Rs 150 per task. Daily earning Rs 2500+. WhatsApp me to start: wa.me/919800000000"},
+{"id":"form M2 genuine","scam":false,"text":"Hi Rahul, I'm Neha from Talent Acquisition at Finlytics. We saw your profile for the Business Analyst Intern role. If interested, please apply on our careers page (finlytics.com/careers). The process has an online assessment and two interview rounds. No fee is charged at any stage."},
+{"id":"form M3 fee","scam":true,"text":"Congratulations! Your profile is shortlisted for Customer Support Executive at a reputed MNC in Bangalore. Salary 32,000 per month. Direct joining, no interview. Pay Rs 2,500 registration fee to confirm your joining letter and send the payment screenshot on WhatsApp."},
+{"id":"form M4 campus","scam":false,"text":"Dear candidate, thank you for attending the pre-placement talk on campus. Shortlisted students will receive the aptitude test link from careers@brightpath.in by Friday. Please bring your college ID and two copies of your resume to the interview."},
+{"id":"review: genuine offer with salary + PAN","scam":false,"text":"Dear Priya, following your interviews, you have been selected for the role of Analyst at Brightwave. We will pay Rs 6,00,000 per annum. Please share your PAN card and bank account details with HR for payroll. Immediate joiners preferred."},
+{"id":"review: Hinglish fee scam","scam":true,"text":"Congratulations aapka selection ho gaya hai. Joining ke liye 2000 rupees bhejo GPay pe, kal se kaam shuru."},
+{"id":"Hinglish WFH task","scam":true,"text":"Work from home job hai. Ghar baithe roz 1500 kamao, sirf videos like karne hai. Telegram pe message karo abhi."},
+{"id":"UPI ID-card fee","scam":true,"text":"You are shortlisted for Amazon data entry work. Send Rs 1,500 for your ID card and training via UPI to confirm your seat."},
+{"id":"OTP ask","scam":true,"text":"Your interview with HDFC is confirmed. Please share the OTP sent to your phone to verify your candidature, otherwise the slot will be cancelled."},
+{"id":"overseas","scam":true,"text":"Data entry job in Cambodia, salary 1200 USD per month, free food and stay. Visa fee 50,000 only, contact on WhatsApp for joining."},
+{"id":"genuine TCS CTC","scam":false,"text":"Hi, this is the TCS campus team. Your offer letter for Systems Engineer with a CTC of Rs 3,60,000 per annum is attached. Please accept it on the NextStep portal by 10 January."},
+{"id":"genuine interview invite","scam":false,"text":"Thanks for applying to Zomato for the Associate role. We would like to schedule a 30 minute interview on Google Meet this Friday. Please pick a slot using the link on our careers page."},
+{"id":"genuine internship stipend","scam":false,"text":"Internship offer: after your interview with our design team, we are happy to offer a stipend of Rs 15,000 per month for two months. Joining is on 5 January at our Gurugram office."},
+{"id":"genuine small firm gmail","scam":false,"sender":"rohan.studio@gmail.com","text":"Hi, I run a small design studio in Noida and saw your portfolio on Behance. Would you like to come in for an interview on Monday? The stipend is 10,000 per month. Rohan"},
+{"id":"genuine we will pay you salary","scam":false,"text":"Hello Ankit, as discussed in your final interview, we will pay you Rs 25,000 per month plus incentives. HR will email the offer letter from hr@quickserve.in tomorrow."}
+]

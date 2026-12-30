@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsliOffer: job offer scam checker</title>
+<meta name="claude:search" content="AsliOffer is a job-offer scam checker. You paste a job message, email or offer letter and get a 0 to 100 risk score, the exact red flags highlighted in the text, and what to do next. Bold black, white and vermilion design with a large score readout. Also called a fake job detector or recruitment fraud checker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f4efec);--soft:light-dark(#5b5b5b,#b9ada7);--line:light-dark(#e4e1df,#3a2f2a);--panel:light-dark(#f6f4f2,#1c1512);--red:light-dark(#ff4a1c,#ff6a3d);--amber:light-dark(#b86e00,#f0a43a);--ok:light-dark(#1f7a3a,#5cc47e);--mark:light-dark(#ffd9cc,#5a2414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,textarea{font:inherit}
+button{min-height:44px;border-radius:6px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 16px;font-weight:600;cursor:pointer}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
+.brand{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:28px;letter-spacing:-.01em}
+.brand b{color:var(--red)}
+.top small{color:var(--soft)}
+</style>
+<header class="top"><div class="wrap"><div class="brand">Asli<b>Offer</b></div><small>Job-offer scam checker · student MVP</small></div></header>
+
+<style>
+.hero{background:var(--red);color:#fff;padding:36px 0 40px}
+.hero h1{font-size:clamp(40px,6.5vw,72px);max-width:16ch}
+.hero p{font-size:18px;max-width:60ch;margin:12px 0 24px}
+.tool{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);color:var(--ink);border-radius:10px;padding:20px}
+label{display:block;font-weight:600;margin:0 0 6px}
+textarea{width:100%;min-height:220px;resize:vertical;border:2px solid var(--line);border-radius:8px;padding:12px;font-size:16px;background:var(--bg);color:var(--ink)}
+input[type=text]{width:100%;min-height:44px;border:2px solid var(--line);border-radius:8px;padding:8px 12px;font-size:16px;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hint{font-size:13px;color:var(--soft);margin:6px 0 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.chips button{min-height:40px;border-width:1px;font-weight:500;font-size:14px;padding:0 12px}
+</style>
+<section class="hero">
+ <div class="wrap">
+  <h1>Is this job offer asli?</h1>
+  <p>Paste the WhatsApp message, email or offer letter. In seconds you get a risk score, the exact red flags in the text, and what to do next.</p>
+  <div class="tool">
+   <form class="card" id="f">
+    <label for="msg">Job message or offer text</label>
+    <textarea id="msg" placeholder="Paste the full message here, including any links, phone numbers and the sender's email."></textarea>
+    <label for="sender" style="margin-top:14px">Sender's email or number (optional)</label>
+    <input type="text" id="sender" placeholder="e.g. hr.recruitment@gmail.com">
+    <div class="row"><button class="go" type="submit">Check this offer</button><button type="button" id="clear">Clear</button></div>
+    <p class="hint">The instant check runs entirely on your phone or laptop. Nothing you paste is sent or saved.</p>
+    <div class="chips"><span class="hint" style="margin:0">Try a sample:</span>
+     <button type="button" data-s="0">WhatsApp task offer</button>
+     <button type="button" data-s="1">Offer letter with a fee</button>
+     <button type="button" data-s="2">Campus recruiter email</button></div>
+    <p class="hint" style="margin-top:14px;font-size:15px"><a href="#play" style="color:inherit;font-weight:700">New: can you spot the scam? Play 6 quick rounds ↓</a></p>
+    <p class="hint">Samples are written by Team Akerlof for testing, not real messages.</p>
+   </form>
+   <div class="card" id="res" aria-live="polite">
+    <div id="empty"><div class="big" style="font-size:44px">Your result shows here</div><p class="hint" style="font-size:15px">AsliOffer looks for 11 warning signs that job seekers and Indian cyber-safety agencies report most often, such as fees, "like and earn" tasks, and moving the chat to Telegram.</p></div>
+    <div id="out" hidden></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.ai .card{background:var(--panel)}
+.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:20px;padding:3px 10px;margin:0 0 10px}
+.aigrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+@media(max-width:860px){.aigrid{grid-template-columns:minmax(0,1fr)}}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:22px 14px;text-align:center;color:var(--soft);cursor:pointer;background:var(--bg)}
+.drop.over{border-color:var(--red);color:var(--ink)}
+#shotprev[hidden]{display:none}
+#shotprev{display:block;max-width:100%;max-height:260px;margin:10px auto 0;border-radius:8px;border:1px solid var(--line)}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:14px}
+.check input{width:20px;height:20px;margin-top:2px;flex:none}
+.aiv{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:44px;line-height:1}
+.ai-out h4{margin:16px 0 6px;font-size:15px}
+.ai-out ul{margin:0;padding-left:20px}
+.ai-out li{margin:4px 0}
+.ai-out q{font-style:normal;background:var(--mark);padding:0 3px;border-radius:3px}
+.ai-out details{margin-top:12px;background:var(--bg);border-radius:8px;padding:8px 12px}
+.ai-out details p{white-space:pre-wrap;margin:6px 0 0;font-size:15px}
+.pulse{animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.45}to{opacity:1}}
+</style>
+<section class="band ai" id="ai"><div class="wrap">
+ <p class="kicker">New · AsliOffer AI</p>
+ <h2>Deep check: drop a screenshot, and AsliOffer AI reads it and checks the web</h2>
+ <p class="lead">For offers that arrive as images, in Hindi or any other language, or when you want to know whether the company, website and phone number are real. It uses your own Claude account; the instant check above never leaves your device.</p>
+ <div class="aigrid">
+  <div class="card">
+   <label for="shot">Screenshot of the message (optional)</label>
+   <div class="drop" id="drop" tabindex="0" role="button">Drop a screenshot here, choose a file, or paste one (Ctrl+V)</div>
+   <input type="file" id="shot" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+   <img id="shotprev" alt="The screenshot you added" hidden>
+   <p class="hint">No screenshot? It checks the text in the box above.</p>
+   <label class="check"><input type="checkbox" id="aiweb" checked> <span>Search the web for the company, website and phone number</span></label>
+   <div class="row"><button class="go" type="button" id="aigo" disabled>Run AI deep check</button><button type="button" id="aistop" hidden>Stop</button><button type="button" id="aiclear" hidden>Remove screenshot</button></div>
+   <p class="hint" id="aistate">Checking whether AI is available here…</p>
+   <p class="hint">This sends the screenshot or text to Claude under your account. AsliOffer stores nothing. Hide bank details, OTPs and passwords before you share a screenshot.</p>
+  </div>
+  <div class="card ai-out" id="aiout" aria-live="polite"><div class="aiv" style="color:var(--soft)">AI verdict shows here</div><p class="hint" style="font-size:15px">You get a verdict, the red flags it found with the exact words, what the web says about the company and number, with links, and what to do next.</p></div>
+ </div>
+</div></section>
+
+
+<style>
+.game{background:var(--panel);border-radius:14px;padding:20px;max-width:780px}
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;color:var(--soft);font-size:14px;font-weight:600}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.no{background:var(--red)}.dots i.now{outline:2px solid var(--ink);outline-offset:1px}
+.from{font-size:13px;color:var(--soft);margin:0 0 6px;font-weight:600}
+.bubble{background:var(--bg);border-radius:14px 14px 14px 4px;padding:14px 16px;font-size:17px;line-height:1.5;border:1px solid var(--line);white-space:pre-wrap;animation:pop .3s ease-out}
+.choices{display:flex;gap:10px;margin-top:14px}
+.choices button{flex:1;min-height:56px;font-size:19px}
+.choices .scam{background:var(--red);border-color:var(--red);color:#fff}
+.choices .real{background:var(--ok);border-color:var(--ok);color:#fff}
+.verdict{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;animation:pop .35s ease-out}
+.verdict .you{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:30px;margin:0}
+.verdict p{margin:6px 0}
+.vrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0}
+.vrow .big{font-size:52px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.tags span{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:14px}
+.bubble mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+.end{text-align:center;padding:10px 0;animation:pop .35s ease-out}
+.end .big{font-size:96px;color:var(--red)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+.meter i{transform-origin:left;animation:grow .7s ease-out}
+</style>
+<section class="band" id="play"><div class="wrap">
+ <h2>Can you spot the scam?</h2>
+ <p class="lead">Six short job messages. Decide on your own, then see what AsliOffer says and why. The messages are written by Team Akerlof for practice, and the company names are made up.</p>
+ <div class="game" id="game" aria-live="polite"></div>
+</div></section>
+
+
+<style>
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.score .big{font-size:96px}
+.lvl{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:28px}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0 16px}
+.meter i{display:block;height:100%}
+.flags{list-style:none;padding:0;margin:0 0 14px}
+.flags li{border-top:1px solid var(--line);padding:10px 0}
+.flags b{display:block}
+.flags q{font-style:normal;background:var(--mark);padding:0 3px;border-radius:3px}
+.flags .w{float:right;font-weight:700;color:var(--soft);font-size:14px}
+.next{background:var(--panel);border-radius:8px;padding:12px 14px;margin:6px 0 14px}
+.next ol{margin:6px 0 0;padding-left:20px}
+.marked{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border-radius:8px;padding:12px;font-size:15px;max-height:260px;overflow:auto}
+.marked mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+</style>
+
+<style>
+.band{padding:48px 0;border-bottom:1px solid var(--line)}
+.lead{font-size:18px;max-width:68ch;color:var(--soft);margin:10px 0 24px}
+.sig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 32px}
+@media(max-width:760px){.sig{grid-template-columns:minmax(0,1fr)}}
+.s{padding:12px 0;border-top:1px solid var(--line)}
+.s .h{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.s .bar{height:8px;background:var(--line);border-radius:4px;margin:6px 0}
+.s .bar i{display:block;height:100%;background:var(--red);border-radius:4px}
+.s p{margin:0;color:var(--soft);font-size:15px}
+</style>
+<section class="band" id="how"><div class="wrap">
+ <h2>How AsliOffer decides</h2>
+ <p class="lead">Every point of the score comes from a sign you can see. Each warning sign adds its weight once, signs of a genuine process take points off, and the total is capped at 100. A score of 55 or more means high risk, and a request for money or an OTP is enough on its own to reach it. Messages in Hinglish are checked too.</p>
+ <div class="sig" id="sig"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{border-top:4px solid var(--ink);padding-top:12px}
+.steps .big{font-size:36px;color:var(--red)}
+.steps p{margin:6px 0 0}
+</style>
+<section class="band"><div class="wrap">
+ <h2>If it looks like a scam</h2>
+ <p class="lead">Stop replying, keep the screenshots, and report it. In India these are the official channels.</p>
+ <div class="steps">
+  <div><div class="big">1930</div><p><b>Call the national cyber crime helpline</b> straight away if you have already paid. Fast reporting gives the best chance of freezing the money.</p></div>
+  <div><div class="big">Report</div><p><b>File a complaint at cybercrime.gov.in</b>, the National Cyber Crime Reporting Portal, with the messages, numbers and payment details.</p><p><a href="https://cybercrime.gov.in" style="color:inherit">cybercrime.gov.in</a></p></div>
+  <div><div class="big">Chakshu</div><p><b>Report the number or message on Sanchar Saathi's Chakshu</b> so it can be checked and blocked for others.</p><p><a href="https://sancharsaathi.gov.in" style="color:inherit">sancharsaathi.gov.in</a></p></div>
+ </div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h3{font-family:"Sofia Sans Condensed",sans-serif;font-size:26px;margin:0 0 6px}
+.two p{margin:0;color:var(--soft)}
+footer{padding:28px 0 40px;font-size:14px;color:var(--soft)}
+footer b{color:var(--ink)}
+</style>
+<section class="band"><div class="wrap two">
+ <div><h3>Your privacy</h3><p>The instant check runs in your browser: the text you paste is never uploaded, stored or shared. The AI deep check is optional: it sends the text or screenshot to Claude under your own Claude account, and AsliOffer itself stores nothing.</p></div>
+ <div><h3>What it can't do</h3><p>AsliOffer spots known warning signs. A low score is not a guarantee: new scams may use words it doesn't know yet. Always verify an offer on the company's official careers page before sharing documents or money.</p></div>
+</div></section>
+
+<footer><div class="wrap">
+ <b>Team Akerlof</b> · Aditya Mishra · Armaan Lakhanpal · Manav Verma · Rishika Soni · Tushar Tuteja<br>
+ Student MVP for E630 Product Management, FORE School of Management. Not affiliated with any job portal or government agency.
+</div></footer>
+
+<script>
+{
+const SAMPLES = [
+`Hi! I am Priya from HR team. We have part time work from home job. Simple task: like YouTube videos and rate hotels on Google Maps. Earn Rs 3000 to 5000 per day, no experience required. Contact on Telegram @priya_hr_tasks to start today only, limited slots!`,
+`Dear Candidate,
+Congratulations! You have been selected for the post of Data Analyst at our MNC without interview. Your joining date is 5th January. To confirm your seat please pay a refundable security deposit of Rs 4,999 for laptop and onboarding kit within 24 hours. Share your Aadhaar card, PAN card and bank details for salary account.
+Regards, HR Department
+hr.offers.department@gmail.com`,
+`Hello,
+Thank you for applying to the Business Analyst role through our careers page. You are shortlisted for an online assessment on 8 January, followed by a technical round and an HR round. Please note that no fee is charged at any stage of our hiring process. The assessment link will be sent from our official recruitment email.
+Best regards,
+Campus Recruitment Team`];
+const SENDERS = ["+91 98xxxxxx21 (WhatsApp)", "hr.offers.department@gmail.com", ""];
+
+const RULES = [
+ {id:"fee", name:"Asks you to pay", w:35, why:"Real employers never charge for a job, an interview, training, an ID card or a joining kit.",
+  re:/\b(registration|security|processing|joining|training|onboarding|verification|refundable|interview)\s+(security\s+)?(fee|fees|charges?|deposit|amount)\b|\bpay\s+(a\s+)?(₹|rs\.?|inr)?\s?\d[\d,]*(?![\d,]*\s*(\/-\s*)?(per\s+(annum|month|year)|p\.?\s?a\b|lpa|ctc|a\s+(month|year)|monthly|annually|yearly))|\b(send|transfer|deposit)\s+(₹|rs\.?|inr)\s?\d[\d,]*|\b(₹|rs\.?|inr)\s?\d[\d,]*\s*(only|fee|deposit|charges?)\b|\b(kit|laptop|uniform|visa|id card)\s+(fee|charges?|deposit)\b|\b\d[\d,]*\s*(₹|rs\.?|rupees|rupaye|rupay)?\s*(bhejo|bhej do|bhejna|jama karo|jama karna|pay karo|pay karna|dena hoga|dene honge)\b|\b(fee|fees|charges?|deposit)\b[^.\n]{0,25}\b(bhejo|bhej do|jama karo|pay karo|dena hoga|dene honge|bharo|bharna)\b|\b(send|transfer|pay|bhejo|bhej do)\b[^.\n]{0,40}\b(via|through|on|pe|par)\s+(gpay|google pay|phonepe|paytm|upi)\b/gi},
+ {id:"task", name:"Paid task or \"like and earn\" job", w:30, why:"Paid likes, ratings, reviews or \"prepaid tasks\" are among the most common part-time job scams in India.",
+  re:/\b(like|subscribe|rate|rating|review)s?\b[^.\n]{0,40}\b(videos?|hotels?|restaurants?|products?|youtube|google maps|channels?|posts?)\b|\b(videos?|posts?|reels?)\s+(like|subscribe)\s+kar\w*|\b(videos?|hotels?|restaurants?|products?|reels?)\b[^.\n]{0,20}\b(like|rating|review|subscribe)\w*\s+(dena|dene|karna|karne|karo|kar)\b|\b(prepaid|merchant|simple|daily|online)\s+tasks?\b|\btask[- ]based\b|\bcommission\b/gi},
+ {id:"money", name:"Pay that is too good to be true", w:20, why:"High daily or guaranteed earnings for little work are bait.",
+  re:/\b(earn|earning|earnings|income|salary|payout|get)\b[^.\n]{0,30}(₹|rs\.?|inr)?\s?\d[\d,]*\s*(\/|per|a)\s*(day|daily|hour)\b|\bguaranteed\s+(income|returns?|salary|payment|earnings)\b|\bdaily\s+(income|payment|payout|earnings?)\b|\b(₹|rs\.?|inr)\s?\d[\d,]*\s*(daily|per day|\/day)\b|\bghar baithe\b|\b(roz|rozana)\s+(₹|rs\.?)?\s?\d[\d,]*|\bkamao\b/gi},
+ {id:"chat", name:"Moves you to Telegram or WhatsApp", w:15, why:"Scammers avoid official email and job portals so nothing can be traced.",
+  re:/\btelegram\b|\bt\.me\/\S+|\bwa\.me\/\S+|\b(contact|message|ping|text|dm)\s+(us\s+|me\s+)?(on|via)\s+whatsapp\b|\bjoin\s+(our\s+)?(whatsapp|telegram)\s+group\b|\bon whatsapp\b|\bwhatsapp\s+(pe|par)\b/gi},
+ {id:"rush", name:"Pressure to act fast", w:10, why:"Urgency stops you from checking.",
+  re:/\b(today only|start today|limited (seats|slots|vacancies)|last chance|within (24|48) hours|asap|hurry|pay (immediately|now|today)|abhi (join|pay|bhejo))\b/gi},
+ {id:"nointerview", name:"Selected without a real interview", w:15, why:"Genuine hiring has at least one interview or assessment.",
+  re:/\b(no interview|without (an )?interview|bina interview|direct (joining|selection)|instant (joining|selection|offer)|no experience (is )?(required|needed)|anyone can (apply|join|do))\b/gi},
+ {id:"secret", name:"Asks for an OTP, PIN or password", w:35, why:"No employer ever needs your OTP, UPI PIN, CVV or a password. Sharing one lets someone take money from your account.",
+  re:/\b(otp|upi pin|mpin|cvv|atm pin|net ?banking (password|login)|password)\b/gi},
+ {id:"idbank", name:"Asks for ID or bank details early", w:15, why:"Genuine employers ask for Aadhaar, PAN or bank details only after a real interview and a written offer. Before that, it is a warning sign.",
+  re:/\b(bank (details|account details|account number)|aadhaa?r( card)?|pan card|card number|selfie video|face (scan|verification))\b/gi},
+ {id:"email", name:"Company offer from a free email address", w:15, why:"Established companies send offers from their own domain, not Gmail, Yahoo or Outlook. A small firm may use Gmail, so this alone never makes a message risky.",
+  re:/\b[\w.+-]+@(gmail|yahoo|outlook|hotmail|rediffmail|ymail|proton(mail)?)\.(com|in|co\.in|me)\b/gi},
+ {id:"link", name:"Short links, odd websites or an app to install", w:15, why:"Short links hide where they lead, and installing an APK can hand your phone to scammers.",
+  re:/\b(bit\.ly|tinyurl\.com|cutt\.ly|rb\.gy|shorturl\.at|is\.gd|t\.ly)\/\S+|\S+\.apk\b|\bdownload (this|the|our) app\b|https?:\/\/\S+\.(xyz|top|click|online|site|live|icu|buzz|shop)\b/gi},
+ {id:"abroad", name:"Overseas job with visa or travel fees", w:20, why:"India's Ministry of External Affairs has warned about fake jobs in Cambodia, Laos and Myanmar that trap people in scam centres.",
+  re:/\b(cambodia|laos|myanmar)\b|\bvisa\s+(processing\s+)?(fee|charges)\b|\bair\s?ticket\s+(fee|charges)\b/gi}
+];
+const GREEN = [
+ {name:"Describes a proper selection process", w:-10, re:/\b(online assessment|assessment test|technical round|hr round|interview round|aptitude test)\b/gi},
+ {name:"Refers to an interview you already had", w:-10, re:/\b(after|following) (your|the) (interview|interviews|assessment)\b|\bas discussed in (your|the) (final )?interview\b/gi},
+ {name:"Points you to an official careers page or portal", w:-10, re:/\b(careers page|official (website|recruitment email|careers)|apply (through|via|on) (our )?(website|careers|naukri|linkedin))\b/gi},
+ {name:"Says no fee is charged", w:-10, re:/\bno (fee|fees|charges?|money) (is |are )?(charged|required|taken|collected)\b/gi}
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function scan(text, sender){
+  const all = text + "\n" + sender;
+  const hits = [], greens = [], ranges = [];
+  for (const r of RULES){
+    const m = [...all.matchAll(r.re)];
+    if (!m.length) continue;
+    hits.push({...r, found:[...new Set(m.map(x => x[0].trim()))].slice(0,3)});
+    for (const x of m) if (x.index < text.length) ranges.push([x.index, Math.min(text.length, x.index + x[0].length)]);
+  }
+  for (const g of GREEN){
+    const m = [...all.matchAll(g.re)];
+    if (m.length) greens.push({...g, found:[...new Set(m.map(x => x[0].trim()))].slice(0,2)});
+  }
+  let score = hits.reduce((a,h) => a + h.w, 0) + greens.reduce((a,g) => a + g.w, 0);
+  score = Math.max(0, Math.min(100, score));
+  const floor = hits.some(h => h.id === "fee" || h.id === "secret");
+  if (floor) score = Math.max(score, 55);
+  return {score, hits, greens, ranges, floor};
+}
+
+function marked(text, ranges){
+  ranges.sort((a,b) => a[0]-b[0]);
+  const merged = [];
+  for (const r of ranges){ const last = merged[merged.length-1]; if (last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]); else merged.push([...r]); }
+  let out = "", pos = 0;
+  for (const [s,e] of merged){ out += esc(text.slice(pos,s)) + "<mark>" + esc(text.slice(s,e)) + "</mark>"; pos = e; }
+  return out + esc(text.slice(pos));
+}
+
+function level(score){
+  if (score >= 55) return {name:"High risk", note:"This looks like a job scam.", color:"var(--red)"};
+  if (score >= 25) return {name:"Be careful", note:"Several warning signs. Verify before you reply.", color:"var(--amber)"};
+  return {name:"Low risk", note:"No common scam signs found. Still verify the company.", color:"var(--ok)"};
+}
+
+function nextSteps(score){
+  if (score >= 55) return ["Do not pay anything or share an OTP, UPI PIN, bank details or ID copies.","Stop replying and keep screenshots of the chat, numbers and links.","If you have paid, call 1930 now and report at cybercrime.gov.in."];
+  if (score >= 25) return ["Find the job on the company's official careers page, not through the link in the message.","Ask for an email from the company's own domain and a scheduled interview.","Never pay a fee or share an OTP to \"confirm\" a job."];
+  return ["Check that the role is listed on the company's official careers page.","Confirm the recruiter on LinkedIn or by calling the company's listed number.","Share documents only after a real interview and a written offer."];
+}
+
+let last = null;
+function render(text, sender){
+  if (text.trim().length < 30){
+    $("empty").hidden = true; $("out").hidden = false;
+    $("out").innerHTML = '<div class="big" style="font-size:40px">Paste a bit more</div><p class="hint" style="font-size:15px">Add the full message, at least a sentence or two, so AsliOffer has enough to check.</p>';
+    return;
+  }
+  const r = scan(text, sender), L = level(r.score);
+  last = {r, L};
+  const flags = r.hits.sort((a,b) => b.w - a.w).map(h =>
+    `<li><span class="w">+${h.w}</span><b>${esc(h.name)}</b>${esc(h.why)}<br>Found: ${h.found.map(f => "<q>"+esc(f)+"</q>").join(", ")}</li>`).join("");
+  const greens = r.greens.map(g => `<li><span class="w">${g.w}</span><b>${esc(g.name)}</b>Found: ${g.found.map(f => "<q>"+esc(f)+"</q>").join(", ")}</li>`).join("");
+  $("empty").hidden = true; $("out").hidden = false;
+  $("out").innerHTML = `
+   <div class="score"><span class="big" style="color:${L.color}">${r.score}</span><span class="lvl" style="color:${L.color}">${L.name}</span></div>
+   <div class="meter"><i style="width:${r.score}%;background:${L.color}"></i></div>
+   <p style="margin:0 0 12px;font-weight:600">${esc(L.note)}</p>
+   ${r.floor ? `<p class="hint" style="font-size:15px;margin:-6px 0 12px">A request for money or an OTP is enough on its own to make a job message High risk.</p>` : ""}
+   ${flags ? `<b>${r.hits.length} warning sign${r.hits.length>1?"s":""}</b><ul class="flags">${flags}</ul>` : ""}
+   ${greens ? `<b>Signs of a genuine process</b><ul class="flags">${greens}</ul>` : ""}
+   <div class="next"><b>What to do now</b><ol>${nextSteps(r.score).map(s => "<li>"+esc(s)+"</li>").join("")}</ol></div>
+   <p class="hint" style="font-size:15px;margin:0 0 12px"><a href="#ai" style="color:inherit;font-weight:700">Want a second opinion? Run the AsliOffer AI deep check ↓</a></p>
+   <b>Your message, with the red flags marked</b>
+   <div class="marked">${marked(text, r.ranges)}</div>
+   <div class="row"><button type="button" id="copy">Copy result to share</button><span class="hint" id="copied"></span></div>`;
+  const bigEl = $("out").querySelector(".score .big");
+  if (bigEl && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+    let t0 = null; const end = r.score; bigEl.textContent = "0";
+    const step = t => { if (t0 === null) t0 = t; const k = Math.min(1, (t - t0) / 700); bigEl.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  $("copy").addEventListener("click", async () => {
+    const t = `AsliOffer check: ${r.score}/100, ${L.name}. ` + (r.hits.length ? "Warning signs: " + r.hits.map(h => h.name).join("; ") + "." : "No common warning signs.");
+    try { await navigator.clipboard.writeText(t); $("copied").textContent = "Copied"; } catch(e){ $("copied").textContent = "Copy is blocked here: select the text above instead."; }
+  });
+  if (window.matchMedia("(max-width:860px)").matches) $("res").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+$("sig").innerHTML = RULES.map(r => `<div class="s"><div class="h"><span>${esc(r.name)}</span><span>+${r.w}</span></div><div class="bar"><i style="width:${r.w/35*100}%"></i></div><p>${esc(r.why)}</p></div>`).join("")
+ + GREEN.map(g => `<div class="s"><div class="h"><span>${esc(g.name)}</span><span>${g.w}</span></div><div class="bar"><i style="width:${-g.w/35*100}%;background:var(--ok)"></i></div><p>Signs of a genuine hiring process take points off.</p></div>`).join("");
+
+$("f").addEventListener("submit", e => { e.preventDefault(); render($("msg").value, $("sender").value); });
+$("clear").addEventListener("click", () => { $("msg").value = ""; $("sender").value = ""; $("out").hidden = true; $("empty").hidden = false; $("msg").focus(); });
+document.querySelectorAll("[data-s]").forEach(b => b.addEventListener("click", () => {
+  const i = +b.dataset.s; $("msg").value = SAMPLES[i]; $("sender").value = SENDERS[i]; render(SAMPLES[i], SENDERS[i]);
+}));
+
+const GAME = [
+ {from:"WhatsApp · unknown number", scam:true, text:"Hi! ShopNest is hiring for work from home. Like 3 YouTube videos and earn Rs 150 each. Daily income Rs 3,000. Join our Telegram group to start: t.me/shopnest_tasks", tip:"Paid likes and a Telegram group are the classic task scam: small payouts first, then they ask you to \"invest\"."},
+ {from:"Email · careers@brightline.in", scam:false, text:"Hi Sneha, thanks for applying to the Marketing Intern role at Brightline. Please complete the online assessment on our careers page by Friday. Shortlisted candidates then have an HR round and a manager interview.", tip:"A real process: an assessment, interview rounds, and the official careers page. Nobody asks you for money."},
+ {from:"SMS · VK-JOBSIN", scam:true, text:"Congratulations! You are selected as Data Entry Operator at Infotek Global. No interview needed. Pay Rs 1,999 refundable security deposit for your ID card within 24 hours on GPay.", tip:"Selected without an interview, then asked to pay a \"refundable\" deposit in a hurry. Real employers never charge you."},
+ {from:"Email · hr@kavyatech.in", scam:false, text:"Dear Arjun, following your interviews, we are pleased to offer you the role of Graduate Trainee with a CTC of Rs 4,20,000 per annum. Your offer letter is attached. Please accept it on our onboarding portal.", tip:"It follows real interviews, comes from the company's own domain, and the money flows to you, not from you."},
+ {from:"WhatsApp · unknown number", scam:true, text:"Part time job hai, ghar baithe roz 2000 kamao. Sirf hotels ko 5 star rating dena hai. Interested ho to WhatsApp pe msg karo.", tip:"Same task scam, in Hinglish: easy daily money for ratings, and a chat that moves to WhatsApp."},
+ {from:"Email · rohan.studio@gmail.com", scam:false, sender:"rohan.studio@gmail.com", text:"Hi, I'm Rohan from a small design studio in Noida. Loved your portfolio on Behance. Can you come in for an interview on Monday at 11? The stipend is 12,000 per month.", tip:"A Gmail address alone isn't proof of a scam: small firms use Gmail. There is a real interview and no money asked."}
+];
+const SHARE_URL = "https://claude.ai/artifact/7dQidBfwMwMyXRzdpDGJcz";
+let gi = 0, gRight = 0, gMarks = [];
+function aiRight(g){ const sc = scan(g.text, g.sender || "").score; return g.scam ? sc >= 25 : sc < 25; }
+function dots(){ return '<div class="dots">' + GAME.map((_, i) => `<i class="${gMarks[i] || (i === gi ? "now" : "")}"></i>`).join("") + '</div>'; }
+function gameAsk(){
+  const g = GAME[gi];
+  $("game").innerHTML = `<div class="gtop"><span>Message ${gi + 1} of ${GAME.length}</span>${dots()}</div>
+   <p class="from">${esc(g.from)}</p><div class="bubble">${esc(g.text)}</div>
+   <div class="choices"><button type="button" class="real" data-a="real">Real</button><button type="button" class="scam" data-a="scam">Scam</button></div>`;
+  $("game").querySelectorAll("[data-a]").forEach(b => b.addEventListener("click", () => gameAnswer(b.dataset.a === "scam")));
+}
+function gameAnswer(saidScam){
+  const g = GAME[gi], ok = saidScam === g.scam; if (ok) gRight++; gMarks[gi] = ok ? "ok" : "no";
+  const r = scan(g.text, g.sender || ""), L = level(r.score);
+  const why = r.hits.length ? r.hits.sort((a, b) => b.w - a.w).slice(0, 3).map(h => `<span>+${h.w} ${esc(h.name)}</span>`).join("")
+            : r.greens.map(x => `<span>${x.w} ${esc(x.name)}</span>`).join("") || "<span>No warning signs</span>";
+  $("game").innerHTML = `<div class="gtop"><span>Message ${gi + 1} of ${GAME.length}</span>${dots()}</div>
+   <p class="from">${esc(g.from)}</p><div class="bubble" style="animation:none">${marked(g.text, r.ranges)}</div>
+   <div class="verdict"><p class="you" style="color:${ok ? "var(--ok)" : "var(--red)"}">${ok ? "Correct!" : "Not quite."} It's ${g.scam ? "a scam" : "genuine"}.</p>
+   <div class="vrow"><span class="big" style="color:${L.color}">${r.score}</span><b style="color:${L.color}">AsliOffer: ${L.name}</b></div>
+   <div class="tags">${why}</div><p>${esc(g.tip)}</p>
+   <div class="row"><button type="button" class="go" id="gnext">${gi + 1 < GAME.length ? "Next message" : "See my score"}</button></div></div>`;
+  $("gnext").addEventListener("click", () => { gi++; gi < GAME.length ? gameAsk() : gameEnd(); });
+  $("gnext").focus({preventScroll:true});
+}
+function gameEnd(){
+  const ai = GAME.filter(aiRight).length;
+  const msg = gRight === GAME.length ? "Perfect. You'd make a great scam spotter." : gRight >= 4 ? "Good eye. The tricky ones are the genuine messages that look odd." : "These are hard to tell apart. That's exactly why AsliOffer exists.";
+  $("game").innerHTML = `<div class="gtop"><span>Done</span>${dots()}</div><div class="end">
+   <p style="margin:0;font-weight:600">You spotted</p><div class="big">${gRight} of ${GAME.length}</div>
+   <p style="margin:4px 0 2px">${msg}</p><p class="hint" style="font-size:15px">AsliOffer got ${ai} of ${GAME.length} right.</p>
+   <div class="row" style="justify-content:center"><button type="button" class="go" id="gshare">Copy my score to share</button><button type="button" id="gagain">Play again</button></div>
+   <p class="hint" id="gcopied"></p></div>`;
+  $("gagain").addEventListener("click", () => { gi = 0; gRight = 0; gMarks = []; gameAsk(); });
+  $("gshare").addEventListener("click", async () => {
+    const t = `I spotted ${gRight}/${GAME.length} job scams on AsliOffer. Can you beat me? ${SHARE_URL}`;
+    try { await navigator.clipboard.writeText(t); $("gcopied").textContent = "Copied. Paste it in your batch group."; } catch(e){ $("gcopied").textContent = t; }
+  });
+}
+gameAsk();
+
+// ---------- AsliOffer AI deep check (uses the viewer's Claude account via the sample capability) ----------
+let aiSample = null, aiLimits = null, aiShot = null, aiCtl = null;
+const AI_STATE = t => { $("aistate").textContent = t; };
+function aiSetShot(file){
+  if (!file) return;
+  if (aiLimits?.images && !aiLimits.images.mediaTypes.includes(file.type)) { AI_STATE("That file type isn't supported. Use a PNG or JPG screenshot."); return; }
+  aiShot = file; const url = URL.createObjectURL(file); const im = $("shotprev"); im.src = url; im.hidden = false;
+  $("aiclear").hidden = false; AI_STATE("Screenshot added. Run the deep check when ready.");
+}
+$("aiclear").addEventListener("click", () => { aiShot = null; $("shotprev").hidden = true; $("shotprev").removeAttribute("src"); $("aiclear").hidden = true; $("shot").value = ""; });
+$("drop").addEventListener("click", () => $("shot").click());
+$("drop").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("shot").click(); } });
+$("shot").addEventListener("change", e => aiSetShot(e.target.files[0]));
+["dragenter","dragover"].forEach(ev => $("drop").addEventListener(ev, e => { e.preventDefault(); $("drop").classList.add("over"); }));
+["dragleave","drop"].forEach(ev => $("drop").addEventListener(ev, e => { e.preventDefault(); $("drop").classList.remove("over"); }));
+$("drop").addEventListener("drop", e => { const f = [...(e.dataTransfer?.files || [])].find(x => x.type.startsWith("image/")); if (f) aiSetShot(f); });
+document.addEventListener("paste", e => {
+  if (!aiLimits?.images) return;
+  const it = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith("image/"));
+  if (it) { aiSetShot(it.getAsFile()); $("ai").scrollIntoView({behavior:"smooth", block:"start"}); }
+});
+function aiPrompt(text, hasImage, web){
+  return `You are AsliOffer AI, a job-offer scam checker for students and freshers in India.
+Analyse the job message below${hasImage ? " and the attached screenshot of a message (first transcribe the text you can read in it)" : ""}.
+
+Indian job-scam warning signs: any fee or deposit (registration, security, training, ID card, laptop kit, visa); paid tasks (likes, ratings, reviews, prepaid tasks); unrealistic daily pay; moving the chat to WhatsApp or Telegram; selection without any interview; asking for an OTP, UPI PIN or password, or for Aadhaar, PAN or bank details before a real interview and written offer; free email addresses (Gmail and similar) for a big company; short links or APK downloads; overseas jobs in Cambodia, Laos or Myanmar; pressure to act fast. Signs of a genuine process: assessments and interview rounds, the company's official careers page or email domain, statements that no fee is charged, an offer that follows interviews.
+${web ? "Before you answer, you must search the web: run at least two searches. Search the company name together with words like scam, fraud or reviews, and search for the company's official website or careers page. If the message has a website, email domain or phone number, search for that too. Never search for the recipient's own name or personal details. Look for the company's official website or registration and for public scam warnings or complaints that mention these details. Report only what you actually found, each with the page's URL. If the searches find nothing useful, add one web_findings entry saying what you searched for and that nothing came up, with an empty url." : "Do not search the web."}
+
+Rules: never state that a named company or person is a fraud; describe the warning signs and what you found. If the message may be impersonating a real company, say so. If unsure, say so. Write for a student: plain English, short sentences.
+
+Reply with only JSON in exactly this shape:
+{"transcript": "text you read in the screenshot, or empty", "language": "English, Hinglish, Hindi, etc.", "verdict": "scam" or "suspicious" or "genuine" or "unclear", "risk": 0 to 100, "summary": "one or two sentences", "red_flags": [{"flag": "short name", "quote": "exact words from the message"}], "good_signs": ["short phrase"], "web_findings": [{"finding": "what you found", "url": "https://..."}], "next_steps": ["up to three short steps"]}
+
+Message text:
+"""${text || "(none: read the screenshot)"}"""`;
+}
+const VERDICT = {
+  scam: {name:"Likely scam", color:"var(--red)"}, suspicious: {name:"Be careful", color:"var(--amber)"},
+  genuine: {name:"Looks genuine", color:"var(--ok)"}, unclear: {name:"Can't tell yet", color:"var(--soft)"}
+};
+function aiList(items, fn){ return items.length ? "<ul>" + items.map(fn).join("") + "</ul>" : ""; }
+function aiRender(r, text){
+  const v = VERDICT[String(r?.verdict || "").toLowerCase()] || VERDICT.unclear;
+  const risk = Math.max(0, Math.min(100, Math.round(Number(r?.risk) || 0)));
+  const flags = Array.isArray(r?.red_flags) ? r.red_flags.slice(0, 6) : [];
+  const goods = Array.isArray(r?.good_signs) ? r.good_signs.slice(0, 4) : [];
+  const finds = Array.isArray(r?.web_findings) ? r.web_findings.slice(0, 5) : [];
+  const steps = Array.isArray(r?.next_steps) ? r.next_steps.slice(0, 3) : [];
+  const transcript = String(r?.transcript || "").trim();
+  const ruleText = transcript || text;
+  const rule = ruleText.length >= 30 ? scan(ruleText, "") : null;
+  const link = u => /^https?:\/\//i.test(String(u || "")) ? `<a href="${esc(String(u))}" target="_blank" rel="noopener noreferrer" style="color:inherit">${esc(String(u).replace(/^https?:\/\/(www\.)?/i, "").slice(0, 60))}</a>` : "";
+  $("aiout").innerHTML = `
+   <div class="vrow" style="margin:0"><span class="aiv" style="color:${v.color}">${esc(v.name)}</span><span class="big" style="font-size:40px;color:${v.color}">${risk}</span></div>
+   <div class="meter"><i style="width:${risk}%;background:${v.color}"></i></div>
+   <p style="margin:0;font-weight:600">${esc(String(r?.summary || ""))}</p>
+   ${rule ? `<p class="hint" style="font-size:14px">Instant rule check on the same text: ${rule.score}, ${esc(level(rule.score).name)}${r?.language ? " · Language: " + esc(String(r.language)) : ""}</p>` : ""}
+   ${flags.length ? "<h4>Red flags</h4>" + aiList(flags, f => `<li><b>${esc(String(f?.flag || ""))}</b>${f?.quote ? ": <q>" + esc(String(f.quote)) + "</q>" : ""}</li>`) : ""}
+   ${goods.length ? "<h4>Signs of a genuine process</h4>" + aiList(goods, g => `<li>${esc(String(g))}</li>`) : ""}
+   ${finds.length ? "<h4>What the web says</h4>" + aiList(finds, f => `<li>${esc(String(f?.finding || ""))} ${link(f?.url)}</li>`) : ""}
+   ${steps.length ? "<h4>What to do now</h4>" + aiList(steps, x => `<li>${esc(String(x))}</li>`) : ""}
+   ${v === VERDICT.scam || v === VERDICT.suspicious ? `<p class="hint" style="font-size:14px">Already paid? Call 1930 now and report at cybercrime.gov.in.</p>` : ""}
+   ${transcript ? `<details><summary>What AsliOffer AI read in the screenshot</summary><p>${esc(transcript)}</p></details>` : ""}
+   <p class="hint" style="font-size:13px;margin-top:12px">AI can make mistakes and never names a company as a fraud. Always confirm the job on the company's official careers page.</p>`;
+}
+const AI_ERR = {
+  not_granted: "AI deep check is off because Claude wasn't allowed for this page.",
+  sampling_disabled: "Claude isn't available for this account.",
+  rate_limited: "Too many checks right now. Wait a minute and try again.",
+  session_expired: "Please sign in to Claude again.",
+  image_rejected: "That screenshot couldn't be read. Try a smaller PNG or JPG.",
+  refused: "Claude couldn't check this message. Try removing personal details.",
+  invalid_json: "The answer came back garbled. Try again.",
+  web_search_unavailable: "Web search isn't available here. Untick it and try again."
+};
+async function aiRun(){
+  const text = $("msg").value.trim(), web = $("aiweb").checked && !!aiLimits?.webSearch;
+  if (!aiShot && text.length < 15) { AI_STATE("Paste the message in the box above, or add a screenshot, first."); return; }
+  aiCtl = new AbortController();
+  $("aigo").disabled = true; $("aistop").hidden = false;
+  $("aiout").innerHTML = `<div class="aiv pulse" style="color:var(--soft)">Checking…</div><p class="hint" style="font-size:15px">${aiShot ? "Reading the screenshot, " : "Reading the message, "}${web ? "searching the web for the company and number, " : ""}and weighing the warning signs. This can take up to a minute.</p>`;
+  AI_STATE("Working…");
+  const opts = {signal: aiCtl.signal, modelTier: "default"};
+  if (aiShot) opts.images = [aiShot];
+  if (web) opts.webSearch = true;
+  try {
+    const r = await aiSample.json(aiPrompt(text, !!aiShot, web), opts);
+    aiRender(r, text); AI_STATE("Done. Change the message or screenshot to check again.");
+    $("aiout").scrollIntoView({behavior:"smooth", block:"nearest"});
+  } catch (e) {
+    const code = e?.code || "upstream_error";
+    if (code === "cancelled") { $("aiout").innerHTML = '<div class="aiv" style="color:var(--soft)">Stopped</div>'; AI_STATE("Stopped."); }
+    else {
+      $("aiout").innerHTML = `<div class="aiv" style="color:var(--soft)">No AI verdict</div><p class="hint" style="font-size:15px">${esc(AI_ERR[code] || "Something went wrong. Try again in a moment.")}</p>`;
+      AI_STATE(AI_ERR[code] || "Something went wrong.");
+      if (["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].includes(code)) { $("aigo").hidden = true; }
+    }
+  } finally { $("aigo").disabled = false; $("aistop").hidden = true; }
+}
+$("aigo").addEventListener("click", aiRun);
+$("aistop").addEventListener("click", () => aiCtl?.abort());
+(async () => {
+  const unavailable = "The AI deep check runs inside Claude: open claude.ai/artifact/7dQidBfwMwMyXRzdpDGJcz while signed in to Claude. The instant check above works here for everyone.";
+  if (!window.claude?.use) { AI_STATE(unavailable); $("drop").style.opacity = ".5"; return; }
+  try { aiSample = await window.claude.use("sample"); } catch (e) { aiSample = null; }
+  if (!aiSample) { AI_STATE(unavailable); $("drop").style.opacity = ".5"; return; }
+  aiLimits = await aiSample.limits().catch(() => null);
+  if (!aiLimits?.images) { $("drop").hidden = true; $("shot").disabled = true; }
+  if (!aiLimits?.webSearch) { $("aiweb").checked = false; $("aiweb").disabled = true; $("aiweb").parentElement.style.opacity = ".5"; }
+  $("aigo").disabled = false;
+  AI_STATE("Ready. The first check asks you to allow Claude for this page.");
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

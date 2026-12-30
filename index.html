@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsliOffer · a 5-second check before you trust a job offer</title>
+<meta name="description" content="AsliOffer checks any job message for scam warning signs and explains every flag. Team Akerlof, E630 Product Management, FORE School of Management.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141110;--muted:#5f5955;--paper:#fbfaf8;--line:#e7e2dd;--orange:#E8400F;--orange2:#FF4A1C;--green:#1f7a3a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0}
+.hero{background:var(--orange2);color:#fff;padding:56px 0 64px}
+.kicker{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.9;margin:0 0 14px}
+.hero h1{font-size:clamp(48px,8vw,96px);font-weight:800}
+.hero p.lead{font-size:clamp(18px,2.2vw,22px);max-width:640px;margin:18px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.ghost{border:2px solid #fff;color:#fff}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(32px,4vw,44px);margin-bottom:8px}
+.sub{color:var(--muted);max-width:720px;margin:0 0 28px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.card.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card h3{font-size:26px;margin:6px 0 8px}
+.card p{margin:0;color:var(--muted)}
+.card.dark p{color:#d9d1cc}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.card.dark .tag{background:#fff;color:var(--ink)}
+.card a.more{display:inline-block;margin-top:12px;font-weight:600;color:var(--orange)}
+.card.dark a.more{color:var(--orange2)}
+.media{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:820px){.media{grid-template-columns:1fr}}
+video,img.shot{width:100%;border-radius:14px;border:1px solid var(--line);background:#000;display:block}
+img.shot{background:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.stat .n{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:52px;color:var(--orange);line-height:1}
+.stat p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.note{background:#fff;border-left:4px solid var(--orange);padding:14px 18px;border-radius:0 10px 10px 0;max-width:820px;margin-top:22px}
+ul.files{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+ul.files li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+ul.files a{font-weight:600;color:var(--orange)}
+ul.files span{display:block;color:var(--muted);font-size:14px}
+footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">E630 Product Management · Team Akerlof · FORE School of Management</p>
+    <h1>AsliOffer</h1>
+    <p class="lead">A 5-second check before you trust a job offer. Paste any WhatsApp message, email or offer letter and see a risk score, every red flag explained, and what to do next.</p>
+    <div class="btns">
+      <a class="btn dark" href="app/">Try AsliOffer →</a>
+      <a class="btn light" href="radar/">Open the Scam Radar</a>
+      <a class="btn ghost" href="https://claude.ai/artifact/7dQidBfwMwMyXRzdpDGJcz">AI version on Claude</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>Three layers, one job</h2>
+    <p class="sub">Catch the scam before the student pays, without reading anyone’s messages.</p>
+    <div class="grid3">
+      <div class="card"><span class="tag">Built · free</span><h3>1 · Instant check</h3><p>Eleven weighted warning signs in English and Hinglish give a 0–100 score in under a second, with every point explained. Runs in the browser and stores nothing.</p><a class="more" href="app/">Try it</a></div>
+      <div class="card"><span class="tag">Built · beta</span><h3>2 · AI deep check</h3><p>For screenshots and unsure cases: Claude reads the image, quotes the risky words and searches the web for the company, website and phone number. Runs inside Claude under the user’s own sign-in.</p><a class="more" href="https://claude.ai/artifact/7dQidBfwMwMyXRzdpDGJcz">Open on Claude</a></div>
+      <div class="card dark"><span class="tag">Prototype</span><h3>3 · Scam Radar</h3><p>For placement cells: where job-scam complaints show up, what goes wrong, and a one-tap WhatsApp alert for the batch. Today it runs on 24,000 Play Store reviews.</p><a class="more" href="radar/">Open the radar</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap media">
+    <div>
+      <h2>The 30-second ad</h2>
+      <p class="sub">Our pitch in half a minute.</p>
+      <video controls preload="metadata" playsinline poster="media/ad_poster.jpg" src="media/Team_Akerlof_AsliOffer_30s_ad.mp4"></video>
+    </div>
+    <div>
+      <h2>The AI check, live</h2>
+      <p class="sub">A practice fee offer posing as a large IT firm scored 97; the web search found the firm’s own published warning about fake offers.</p>
+      <img class="shot" src="media/ai_deep_check_live_result.jpg" alt="AsliOffer AI deep check result: Likely scam 97, red flags quoted from the message, and web findings with links">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What we found</h2>
+    <p class="sub">Voice of the customer from 24,000 Google Play reviews of six job apps (scraped 29 Dec 2026), and a before/after user test with 10 people (29–30 Dec 2026).</p>
+    <div class="stats">
+      <div class="stat"><div class="n">3.2%</div><p>of Internshala’s newest 4,000 reviews describe a job scam, the highest of six apps (1.4% across all 24,000)</p></div>
+      <div class="stat"><div class="n">1.5★</div><p>average rating from job-scam reviewers, against 4.2★ for all reviews</p></div>
+      <div class="stat"><div class="n">8 of 10</div><p>user testers had received a suspicious job offer; 2 lost money, 4 gave away documents or personal data</p></div>
+      <div class="stat"><div class="n">67.5% → 65%</div><p>testers’ correct verdicts, alone → with AsliOffer: no improvement yet</p></div>
+    </div>
+    <p class="note"><b>What the user test taught us.</b> AsliOffer scored all four practice messages correctly, yet every wrong answer testers gave with it went against its verdict, and 6 of the 8 who tried a real message of their own said it got it wrong. Two problems to fix in the pilot: getting people to act on the verdict, and tuning the rules on real messages. Only 10% would be “very disappointed” without it (benchmark 40%), so we do not claim product–market fit.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Everything in this repo</h2>
+    <p class="sub">Notebooks run end to end; the data is what they produced.</p>
+    <ul class="files">
+      <li><a href="app/">app/</a><span>The AsliOffer MVP: one HTML file, no server</span></li>
+      <li><a href="radar/">radar/</a><span>Scam Radar for placement cells, static copy</span></li>
+      <li><a href="https://github.com/Manny-18/asli-offer/tree/main/notebooks">notebooks/</a><span>Play Store scraper (Colab) and VoC analysis, with outputs</span></li>
+      <li><a href="https://github.com/Manny-18/asli-offer/tree/main/data">data/</a><span>24,000 reviews (reviewer names removed), Scam Radar tables, anonymous user-test responses</span></li>
+      <li><a href="https://github.com/Manny-18/asli-offer/tree/main/analysis">analysis/</a><span>Job-scam review rules and the user-test analysis script</span></li>
+      <li><a href="https://github.com/Manny-18/asli-offer/tree/main/tests">tests/</a><span>21 test messages the checker must score right: run with Node</span></li>
+      <li><a href="https://github.com/Manny-18/asli-offer/tree/main/form">form/</a><span>Apps Script that builds the user-test Google Form</span></li>
+      <li><a href="https://github.com/Manny-18/asli-offer">README</a><span>How it works, how to run it, limits</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Team Akerlof</b> · Aditya Mishra · Armaan Lakhanpal · Manav Verma · Rishika Soni · Tushar Tuteja<br>
+    Student project for E630 Product Management, FORE School of Management, December 2026. Not affiliated with any job portal or government agency. If you have already paid a scammer, call 1930 or report at cybercrime.gov.in.
+  </div>
+</footer>
+</body>
+</html>

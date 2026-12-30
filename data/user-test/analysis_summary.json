@@ -1,0 +1,134 @@
+{
+  "n": 10,
+  "role": {
+    "MBA / postgraduate student": 6,
+    "Final-year student": 2,
+    "Fresher (0–2 years of work)": 1,
+    "Working professional (2+ years)": 1
+  },
+  "age": {
+    "23–25": 5,
+    "26–30": 2,
+    "20–22": 2,
+    "Under 20": 1
+  },
+  "suspected": {
+    "Yes, more than once": 4,
+    "Yes, once": 4,
+    "No": 2
+  },
+  "suspected_yes": 8,
+  "suspected_yes_pct": 80.0,
+  "channels": {
+    "Email": 7,
+    "SMS": 4,
+    "Telegram": 3,
+    "WhatsApp": 2,
+    "Phone call": 2
+  },
+  "asked": {
+    "Share Aadhaar": 6,
+    "PAN": 6,
+    "bank details or an OTP": 6,
+    "Pay a fee or deposit": 3,
+    "Do paid tasks (likes": 3,
+    "ratings": 3,
+    "reviews)": 3,
+    "Join without an interview": 2,
+    "Click a link or install an app": 2
+  },
+  "lost": {
+    "Time": 5,
+    "Documents or personal data": 4,
+    "Nothing": 3,
+    "Money": 2
+  },
+  "checked": {
+    "Checked the company website or LinkedIn": 6,
+    "Asked the placement cell": 6,
+    "Searched online": 4,
+    "Asked friends or family": 4,
+    "Ignored it": 3
+  },
+  "accuracy_alone_pct": 67.5,
+  "accuracy_with_pct": 65.0,
+  "verdicts": 40,
+  "per_message": {
+    "M1 (Scam)": {
+      "alone_pct": 60.0,
+      "with_pct": 80.0,
+      "alone_not_sure": 0,
+      "with_not_sure": 1
+    },
+    "M2 (Real)": {
+      "alone_pct": 50.0,
+      "with_pct": 50.0,
+      "alone_not_sure": 1,
+      "with_not_sure": 3
+    },
+    "M3 (Scam)": {
+      "alone_pct": 90.0,
+      "with_pct": 60.0,
+      "alone_not_sure": 0,
+      "with_not_sure": 0
+    },
+    "M4 (Real)": {
+      "alone_pct": 70.0,
+      "with_pct": 70.0,
+      "alone_not_sure": 0,
+      "with_not_sure": 0
+    }
+  },
+  "scams_caught_alone": 15,
+  "scams_caught_with": 14,
+  "genuine_flagged_alone": 7,
+  "genuine_flagged_with": 5,
+  "mcnemar": {
+    "right_alone_wrong_with": 7,
+    "wrong_alone_right_with": 6,
+    "p_exact": 1.0
+  },
+  "confidence_alone": 3.9,
+  "confidence_with": 4.1,
+  "ease": 3.7,
+  "flags_make_sense": {
+    "Mostly": 7,
+    "Yes, all of them": 3
+  },
+  "disappointed": {
+    "Somewhat disappointed": 7,
+    "Not disappointed": 2,
+    "Very disappointed": 1
+  },
+  "would_use": {
+    "Probably": 5,
+    "Definitely": 4,
+    "Probably not": 1
+  },
+  "pay": {
+    "Only if free": 3,
+    "₹99": 3,
+    "₹49": 2,
+    "₹199": 1,
+    "More than ₹199": 1
+  },
+  "real_message_check": {
+    "No: it called a genuine offer risky": 3,
+    "No: it missed a scam": 3,
+    "Yes, it matched": 2,
+    "I did not try a real message": 1
+  },
+  "very_disappointed_pct": 10.0,
+  "nps": -20,
+  "nps_mean": 6.8,
+  "would_use_pct": 90.0,
+  "pay_anything_pct": 70.0,
+  "pay_199_plus_pct": 20.0,
+  "improvements": [
+    "Can add feature relating all kind of spam messages or mails relating money "
+  ],
+  "dates": [
+    "2026-12-29",
+    "2026-12-30"
+  ]
+}

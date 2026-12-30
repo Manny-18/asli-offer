@@ -1,0 +1,9 @@
+metric,value
+reviews_analysed,24000
+job_scam_reviews,340
+job_scam_share_pct,1.4
+avg_stars_job_scam,1.46
+avg_stars_all,4.2
+handcheck_precision_pct,85
+handcheck_sample,40
+scrape_date,2026-12-29

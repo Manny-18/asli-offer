@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scam Radar · AsliOffer for placement cells</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<script src="d3.v7.min.js"></script>
+<style>
+:root{--color-fg:#141110;--color-fg-muted:#5f5955;--color-bg:#ffffff;--color-panel:#faf8f6;--color-border-line:#e7e2dd;--color-ok:#1f7a3a;
+--font-anthropic-sans:"Instrument Sans",system-ui,sans-serif;--font-anthropic-serif:"Sofia Sans Condensed",Georgia,serif;
+--cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:18px;--cds-font-weight-medium:600;--cds-gap-md:16px;--cds-gap-lg:28px;--cds-pad-lg:20px;--cds-radius:10px;
+--cds-chart-grid:#eeeae6;--cds-chart-axis:#cfc8c2;--cds-text-secondary:#77706b;--cds-surface-popover:#fff;--cds-border:#e0dad4;--cds-shadow-popover:0 6px 20px rgba(20,17,16,.12)}
+body{margin:0;background:#fff;color:var(--color-fg);font-family:var(--font-anthropic-sans)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 24px;border-bottom:1px solid var(--color-border-line);font-size:14px}
+.top a{color:#E8400F;font-weight:600;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 24px 48px}
+.dash-skeleton{opacity:.35}
+.dash-select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--color-border-line);border-radius:8px;background:#fff;color:var(--color-fg);min-width:260px;max-width:100%}
+</style>
+<script>
+(function(){
+  const CSV={"summary": "metric,value\nreviews_analysed,24000\njob_scam_reviews,340\njob_scam_share_pct,1.4\navg_stars_job_scam,1.46\navg_stars_all,4.2\nhandcheck_precision_pct,85\nhandcheck_sample,40\nscrape_date,2026-12-29\n", "by_app": "app,reviews,job_scam_reviews,share_pct,avg_stars_job_scam,avg_stars_all,first_review,last_review\nInternshala,4000,127,3.2,1.5,3.98,2023-03-24,2026-12-27\nfoundit,4000,92,2.3,1.13,4.04,2023-10-19,2026-12-28\nLinkedIn,4000,39,1.0,1.62,3.51,2026-10-19,2026-12-28\napna,4000,30,0.8,1.57,4.77,2026-10-08,2026-12-28\nNaukri,4000,28,0.7,1.79,4.55,2026-10-18,2026-12-28\nIndeed,4000,24,0.6,1.67,4.37,2026-12-08,2026-12-28\n", "patterns": "pattern,reviews,share_pct\n\"Fake jobs, recruiters or companies\",168,49.4\n\"Asked for money, a fee or a deposit\",125,36.8\n\"Contacted by call, email or message\",81,23.8\nSays the app doesn't verify or act,42,12.4\nWorried about personal data,36,10.6\n", "quarterly": "quarter,reviews,job_scam_reviews,share_pct\n2023Q2,203,11,5.4\n2023Q3,219,12,5.5\n2023Q4,334,19,5.7\n2024Q1,525,12,2.3\n2024Q2,523,16,3.1\n2024Q3,625,23,3.7\n2024Q4,413,16,3.9\n2025Q1,378,18,4.8\n2025Q2,375,17,4.5\n2025Q3,649,17,2.6\n2025Q4,558,15,2.7\n2026Q1,662,13,2.0\n2026Q2,899,16,1.8\n2026Q3,922,5,0.5\n2026Q4,700,8,1.1\n", "latest": "n,date,app,stars,patterns,excerpt\n1,2026-12-28,apna,1,Fake jobs or recruiters,very disgusting app each and every single job is fraud here so don't apply through this app they all are scammers\n2,2026-12-27,Indeed,1,Fake jobs or recruiters,entry level means entry level. besides the massive amount of fake job listings that either you are pushing or AI bots are creating of their own\u2026\n3,2026-12-27,LinkedIn,1,App doesn't act,After having a LinkedIn account for probably 15 years I've never gotten a job through it. It's never done me any good because employers often ask for\u2026\n4,2026-12-27,LinkedIn,5,Fake jobs or recruiters,need tools to filter out fake job ads\n5,2026-12-27,Indeed,5,Fake jobs or recruiters \u00b7 Personal data,\"So far, it's my most trusted job search app! The other apps post b s fake jobs made for phishing our information. I get alot of recommendations\"\n6,2026-12-26,LinkedIn,1,Asked for money,\"Ditch the games. They're hokey and pointless. Ditch the videos. They're distractive Ditch the promo posts. No one wants to see them. (If they did,\u2026\"\n7,2026-12-26,LinkedIn,2,Fake jobs or recruiters,\"It's become just another Instagram. I don't know why everyone's posting things about celebrities, world news, religious issues or career complaints.\u2026\"\n8,2026-12-26,apna,1,Fake jobs or recruiters,mostly job vacancies are posted by Consultancy. no reply from HR. This app is not useful. Maximum job ads are fake fraud and for other. I am very\u2026\n9,2026-12-26,Naukri,1,Scam or fraud mentioned,\"just waste of time, koi naukri nahi h kachra bhara hua h naukri app ya site pr placement consultancy aur bakwas h bas manufacturing koi company nahi\u2026\"\n10,2026-12-25,apna,1,Fake jobs or recruiters,most jobs are fake 1% real ante\n11,2026-12-22,LinkedIn,1,Asked for money \u00b7 App doesn't act,I did the trial account and now they have locked me out of the account unless I verify my driver's license with their third party site. I ended up\u2026\n12,2026-12-22,Indeed,1,Fake jobs or recruiters \u00b7 Personal data,\"Loaded with fake job offers, scammers and randoms fishing for your personal information or worse. This literally puts a hazardous barrier between you\u2026\"\n13,2026-12-22,Naukri,1,Fake jobs or recruiters \u00b7 Calls or messages,\"using this app since 10 years, applied thousands of job but never get any call from recruiter totally fake app\"\n14,2026-12-22,apna,1,Asked for money,\"Avoid Apna Advantage for college admissions! Counselors Govind and Muruli use fake deadlines, aggressive EMI loan pressure, and false eligibility\u2026\"\n15,2026-12-22,Indeed,1,Scam or fraud mentioned,\"Keep up the \"\"good\"\" work posting ghost jobs so scammers can steal my contact info. Really nice\ud83e\udd1e\"\n"};
+  const cache={};
+  window.dash={
+    data(id){ if(!(id in CSV)) return {status:'error',data:null}; if(!cache[id]) cache[id]=d3.csvParse(CSV[id]); return {status:'ok',data:cache[id]}; },
+    colors:['#3b6ea5','#8aa0b4','#a59cb6'],
+    _draws:{},
+    draw(name,fn){ this._draws[name]=fn; }
+  };
+})();
+</script>
+</head>
+<body>
+<div class="top"><a href="../">← AsliOffer project</a><span>Static copy of the Scam Radar prototype · data scraped 29 Dec 2026</span></div>
+<main class="wrap" id="dash-root">
+<style>
+.sr{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.sr-kicker{margin:0;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);letter-spacing:.08em;text-transform:uppercase;color:#E8400F}
+.sr-title{margin:4px 0 0;font-family:var(--font-anthropic-serif);font-weight:400;font-size:40px;line-height:1.1}
+.sr-take{margin:10px 0 0;font-size:var(--cds-font-size-heading);line-height:1.4;max-width:62ch}
+.sr-note{margin:8px 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-body);max-width:72ch}
+.sr-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--cds-gap-md)}
+.sr-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.sr-card h2{margin:0 0 4px;font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium)}
+.sr-label{margin:0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.sr-big{margin:6px 0 2px;font-family:var(--font-anthropic-serif);font-weight:400;font-size:40px;line-height:1.05;font-variant-numeric:tabular-nums;min-height:42px}
+.sr-sub{margin:0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.sr-cap{margin:10px 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);max-width:70ch}
+.sr-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-md)}
+.sr-bars{position:relative;min-height:220px;margin-top:12px}
+.sr-row{margin:0 0 12px}
+.sr-rowhead{display:flex;justify-content:space-between;gap:12px;font-size:var(--cds-font-size-body)}
+.sr-rowhead span:last-child{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.sr-track{height:10px;border-radius:5px;background:var(--cds-chart-grid);margin-top:5px;overflow:hidden}
+.sr-fill{height:100%;border-radius:5px;transform-origin:left center}
+.sr-trend{position:relative;min-height:240px;margin-top:12px}
+.sr-trend text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.sr-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 10px;font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:2}
+.sr-alert{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--cds-gap-md);align-items:start;margin-top:12px}
+.sr-alert textarea{width:100%;min-height:200px;box-sizing:border-box;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:10px 12px;font:inherit;font-size:var(--cds-font-size-body);background:var(--color-bg);color:var(--color-fg);resize:vertical}
+.sr-btn{margin-top:10px;min-height:40px;padding:0 16px;border-radius:var(--cds-radius);border:0;background:#E8400F;color:#fff;font:inherit;font-weight:var(--cds-font-weight-medium);cursor:pointer}
+.sr-btn:focus-visible,.sr-alert select:focus-visible{outline:2px solid #E8400F;outline-offset:2px}
+.sr-ok{margin:8px 0 0;color:var(--color-ok);font-size:var(--cds-font-size-caption)}
+.sr-tablewrap{overflow-x:auto;margin-top:12px}
+.sr-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body)}
+.sr-table th{text-align:left;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);padding:6px 10px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.sr-table td{padding:8px 10px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.sr-table td.sr-ex{min-width:260px;color:var(--color-fg-muted)}
+.sr-pilot ul{margin:8px 0 0;padding-left:20px}
+.sr-pilot li{margin:4px 0}
+.sr-foot summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.sr-foot p{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);max-width:75ch}
+@media (prefers-reduced-motion:no-preference){.sr-grow{animation:sr-grow var(--cds-dur-slow,600ms) var(--cds-ease-out,ease-out) both}}
+@keyframes sr-grow{from{transform:scaleX(0)}}
+</style>
+
+<div class="sr">
+  <header id="sr-head">
+    <p class="sr-kicker">AsliOffer · for placement cells</p>
+    <h1 class="sr-title">Scam Radar</h1>
+    <p class="sr-take">Job-scam complaints are highest on <b data-draw="top-app" data-source="by_app" data-field="app" data-row="0" class="dash-skeleton">—</b>, where <b data-draw="top-share" data-source="by_app" data-field="share_pct" data-row="0" class="dash-skeleton">—</b>% of its newest 4,000 reviews describe fake jobs, fake recruiters or demands for money.</p>
+    <p class="sr-note">Today the radar reads public Play Store reviews of six job apps. In the campus pilot it fills with the risk levels of your own students’ AsliOffer checks, counted anonymously and never with the message itself.</p>
+  </header>
+
+  <section class="sr-kpis" id="sr-kpis">
+    <div class="sr-card" id="kpi-reviews" data-embeddable>
+      <p class="sr-label">Reviews analysed</p>
+      <p class="sr-big dash-skeleton" data-draw="k-reviews" data-source="summary" data-field="value" data-where="metric=reviews_analysed">—</p>
+      <p class="sr-sub">Newest 4,000 per app · six job apps · Play Store India</p>
+    </div>
+    <div class="sr-card" id="kpi-jobscam" data-embeddable>
+      <p class="sr-label">Describe a job scam</p>
+      <p class="sr-big dash-skeleton" data-draw="k-jobscam" data-source="summary" data-field="value" data-where="metric=job_scam_reviews">—</p>
+      <p class="sr-sub"><span data-draw="k-share" data-source="summary" data-field="value" data-where="metric=job_scam_share_pct">—</span>% of all reviews analysed</p>
+    </div>
+    <div class="sr-card" id="kpi-stars" data-embeddable>
+      <p class="sr-label">Their average rating</p>
+      <p class="sr-big dash-skeleton"><span data-draw="k-stars" data-source="summary" data-field="value" data-where="metric=avg_stars_job_scam">—</span>★</p>
+      <p class="sr-sub">against <span data-draw="k-starsall" data-source="summary" data-field="value" data-where="metric=avg_stars_all">—</span>★ for all reviews</p>
+    </div>
+    <div class="sr-card" id="kpi-check" data-embeddable>
+      <p class="sr-label">Hand-checked accuracy</p>
+      <p class="sr-big dash-skeleton"><span data-draw="k-prec" data-source="summary" data-field="value" data-where="metric=handcheck_precision_pct">—</span>%</p>
+      <p class="sr-sub">of <span data-draw="k-sample" data-source="summary" data-field="value" data-where="metric=handcheck_sample">—</span> flagged reviews read by the team really describe a job scam</p>
+    </div>
+  </section>
+
+  <section class="sr-two" id="sr-charts">
+    <div class="sr-card" id="chart-apps" data-embeddable data-source="by_app">
+      <h2>Where job-scam complaints show up</h2>
+      <p class="sr-label">Share of each app’s reviews that describe a job scam</p>
+      <div class="sr-bars dash-skeleton" data-draw="apps" role="img" aria-label="Share of reviews describing a job scam, by job app"></div>
+      <p class="sr-cap">Internshala and foundit reviews go back to 2023; the other apps’ newest 4,000 cover the last two to three months.</p>
+    </div>
+    <div class="sr-card" id="chart-patterns" data-embeddable data-source="patterns">
+      <h2>What goes wrong</h2>
+      <p class="sr-label">Share of job-scam reviews that mention each; a review can mention several</p>
+      <div class="sr-bars dash-skeleton" data-draw="patterns" role="img" aria-label="What job-scam reviews describe, as a share of those reviews"></div>
+      <p class="sr-cap">Read by AsliOffer’s review rules, the same families of warning signs the checker looks for in messages.</p>
+    </div>
+  </section>
+
+  <div class="sr-card" id="chart-trend" data-embeddable data-source="quarterly">
+    <h2>Complaints over time on Internshala and foundit</h2>
+    <p class="sr-label">Share of each quarter’s reviews that describe a job scam, on the two apps with three years of reviews</p>
+    <div class="sr-trend dash-skeleton" data-draw="trend" role="img" aria-label="Quarterly share of Internshala and foundit reviews describing a job scam, 2023 to 2026"></div>
+    <p class="sr-cap">Reviews only show what happens inside an app, not the calls and WhatsApp messages that reach students outside it.</p>
+  </div>
+
+  <div class="sr-card" id="sr-alert" data-embeddable>
+    <h2>Warn your batch in one tap</h2>
+    <p class="sr-label">Pick what to warn about. AsliOffer drafts the message for your placement group; copy it and post it.</p>
+    <div class="sr-alert">
+      <div>
+        <label class="sr-label" for="sr-pattern">Warning about</label><br>
+        <select class="dash-select" id="sr-pattern" data-draw="alert-pattern" data-source="patterns" aria-label="Pattern to warn about"></select>
+        <p class="sr-cap">Patterns are listed from most to least reported.</p>
+      </div>
+      <div>
+        <textarea id="sr-alert-text" readonly aria-label="Draft alert message"></textarea>
+        <button type="button" class="sr-btn" id="sr-copy">Copy message</button>
+        <p class="sr-ok" id="sr-copied" hidden>Copied. Paste it in your batch group.</p>
+        <p class="sr-cap" id="sr-copyfail" hidden>Copy is blocked here: select the text above and copy it.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sr-card" id="latest" data-embeddable>
+    <h2>Latest job-scam reports</h2>
+    <p class="sr-label">The 15 newest reviews AsliOffer’s rules flag as a job scam, with what they found. Flagged automatically: in the team’s hand check about 1 in 7 flags was a false alarm.</p>
+    <div class="sr-tablewrap">
+      <table class="sr-table" data-source="latest" data-row-key="n">
+        <thead><tr><th data-field="date">Date</th><th data-field="app">App</th><th data-field="stars">Stars</th><th data-field="patterns">What it describes</th><th data-field="excerpt">In their words</th></tr></thead>
+        <tbody data-draw="latest-rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sr-card sr-pilot" id="sr-pilot">
+    <h2>What your campus sees in the pilot</h2>
+    <ul>
+      <li>How many offers your students checked this week, split into High risk, Be careful and Low risk.</li>
+      <li>The warning signs showing up most among your students, so you know what to warn about.</li>
+      <li>One-tap alerts for your batch group, like the one above.</li>
+      <li>No names, no messages, no phone numbers: only counts by risk level and warning sign.</li>
+    </ul>
+  </div>
+
+  <details class="sr-foot" id="sr-method">
+    <summary>How these numbers are made</summary>
+    <p>Team Akerlof scraped the newest 4,000 English reviews of Naukri, LinkedIn, Indeed, apna, Internshala and foundit from Google Play India on 29 December 2026. A review counts as a job-scam review if it calls jobs, recruiters, HR or companies fake, uses words like scam or fraud next to a job, recruiter or offer, or describes being asked to pay for a job. The team read a random 40 of the flagged reviews by hand; 34 really described a job scam. Reviewer names were dropped when the data was loaded.</p>
+  </details>
+</div>
+
+<script>
+window.SR = {
+  rows(id) { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : null; },
+  metric(name) { const r = SR.rows('summary'); const row = r && r.find((x) => x.metric === name); return row ? row.value : null; },
+  fmtInt: d3.format(','),
+  unskeleton(el) { el.classList.remove('dash-skeleton'); const p = el.closest('.dash-skeleton'); if (p) p.classList.remove('dash-skeleton'); },
+  status(id) { return dash.data(id).status; },
+  bars(el, rows, opts) {
+    el.replaceChildren();
+    const max = d3.max(rows, (r) => opts.value(r)) || 1;
+    const animate = !el.dataset.played && window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    el.dataset.played = '1';
+    const tip = d3.select(el).append('div').attr('class', 'sr-tip').style('display', 'none');
+    rows.forEach((r, i) => {
+      const row = d3.select(el).append('div').attr('class', 'sr-row').attr('tabindex', 0);
+      const head = row.append('div').attr('class', 'sr-rowhead');
+      head.append('span').text(opts.label(r));
+      head.append('span').text(opts.fmt(opts.value(r)));
+      row.append('div').attr('class', 'sr-track').append('div')
+        .attr('class', 'sr-fill' + (animate ? ' sr-grow' : ''))
+        .style('width', (100 * opts.value(r) / max) + '%')
+        .style('background', i === 0 ? '#E8400F' : dash.colors[0])
+        .style('animation-delay', animate ? (i * 70) + 'ms' : null);
+      const show = (ev) => {
+        const box = el.getBoundingClientRect(), rb = row.node().getBoundingClientRect();
+        tip.style('display', null).text(opts.tip(r)).style('left', '0px').style('top', (rb.bottom - box.top + 2) + 'px');
+      };
+      row.on('mouseenter', show).on('focus', show).on('mouseleave', () => tip.style('display', 'none')).on('blur', () => tip.style('display', 'none'));
+    });
+  },
+  failed(el, what) { el.replaceChildren(); d3.select(el).append('p').attr('class', 'sr-cap').text(what + ' could not load.'); }
+};
+</script>
+
+<script>
+const kpi = (name, metric, fmt) => dash.draw(name, (el) => {
+  const st = SR.status('summary');
+  if (st !== 'ok') { if (st !== 'loading') SR.unskeleton(el); el.textContent = '—'; return; }
+  const v = SR.metric(metric);
+  el.textContent = v == null ? '—' : fmt(+v);
+  SR.unskeleton(el);
+});
+kpi('k-reviews', 'reviews_analysed', (v) => SR.fmtInt(v));
+kpi('k-jobscam', 'job_scam_reviews', (v) => SR.fmtInt(v));
+kpi('k-share', 'job_scam_share_pct', (v) => v.toFixed(1));
+kpi('k-stars', 'avg_stars_job_scam', (v) => v.toFixed(1));
+kpi('k-starsall', 'avg_stars_all', (v) => v.toFixed(1));
+kpi('k-prec', 'handcheck_precision_pct', (v) => String(Math.round(v)));
+kpi('k-sample', 'handcheck_sample', (v) => String(Math.round(v)));
+
+dash.draw('top-app', (el) => {
+  const r = SR.rows('by_app');
+  if (!r) { if (SR.status('by_app') !== 'loading') SR.unskeleton(el); el.textContent = '—'; return; }
+  el.textContent = r[0] ? r[0].app : '—'; SR.unskeleton(el);
+});
+dash.draw('top-share', (el) => {
+  const r = SR.rows('by_app');
+  if (!r) { if (SR.status('by_app') !== 'loading') SR.unskeleton(el); el.textContent = '—'; return; }
+  el.textContent = r[0] ? (+r[0].share_pct).toFixed(1) : '—'; SR.unskeleton(el);
+});
+
+dash.draw('apps', (el) => {
+  const st = SR.status('by_app');
+  if (st === 'error') { SR.unskeleton(el); SR.failed(el, 'This chart'); return; }
+  const r = SR.rows('by_app'); if (!r) { el.replaceChildren(); return; }
+  SR.unskeleton(el);
+  SR.bars(el, r, {
+    label: (d) => d.app, value: (d) => +d.share_pct, fmt: (v) => v.toFixed(1) + '%',
+    tip: (d) => `${d.app}: ${SR.fmtInt(+d.job_scam_reviews)} of ${SR.fmtInt(+d.reviews)} reviews · job-scam reviewers ${(+d.avg_stars_job_scam).toFixed(1)}★ vs ${(+d.avg_stars_all).toFixed(1)}★`
+  });
+});
+
+dash.draw('patterns', (el) => {
+  const st = SR.status('patterns');
+  if (st === 'error') { SR.unskeleton(el); SR.failed(el, 'This chart'); return; }
+  const r = SR.rows('patterns'); if (!r) { el.replaceChildren(); return; }
+  SR.unskeleton(el);
+  SR.bars(el, r, {
+    label: (d) => d.pattern, value: (d) => +d.share_pct, fmt: (v) => Math.round(v) + '%',
+    tip: (d) => `${SR.fmtInt(+d.reviews)} job-scam reviews mention this`
+  });
+});
+
+dash.draw('trend', (el) => {
+  const st = SR.status('quarterly');
+  if (st === 'error') { SR.unskeleton(el); SR.failed(el, 'This chart'); return; }
+  const r = SR.rows('quarterly'); if (!r) { el.replaceChildren(); return; }
+  SR.unskeleton(el);
+  el.replaceChildren();
+  const data = r.map((d) => ({q: d.quarter, v: +d.share_pct, n: +d.reviews, k: +d.job_scam_reviews}));
+  const W = Math.max(280, el.clientWidth), H = 240, m = {t: 16, r: 16, b: 30, l: 40};
+  const x = d3.scalePoint().domain(data.map((d) => d.q)).range([m.l, W - m.r]).padding(0.3);
+  const y = d3.scaleLinear().domain([0, Math.max(6, d3.max(data, (d) => d.v))]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Quarterly share of reviews describing a job scam, Internshala and foundit');
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).tickValues(data.map((d) => d.q).filter((q) => q.endsWith('Q1') || q === data[data.length - 1].q)).tickSize(0).tickPadding(8))
+    .call((g) => g.select('.domain').attr('stroke', 'var(--cds-chart-axis)'));
+  svg.append('g').attr('transform', `translate(${m.l},0)`)
+    .call(d3.axisLeft(y).ticks(4).tickFormat((v) => v + '%').tickSize(-(W - m.l - m.r)))
+    .call((g) => g.select('.domain').remove())
+    .call((g) => g.selectAll('line').attr('stroke', 'var(--cds-chart-grid)'));
+  svg.append('path').datum(data).attr('fill', 'none').attr('stroke', '#E8400F').attr('stroke-width', 2.5)
+    .attr('d', d3.line().x((d) => x(d.q)).y((d) => y(d.v)));
+  const tip = d3.select(el).append('div').attr('class', 'sr-tip').style('display', 'none');
+  svg.selectAll('circle').data(data).join('circle').attr('cx', (d) => x(d.q)).attr('cy', (d) => y(d.v)).attr('r', 4.5)
+    .attr('fill', '#E8400F').attr('tabindex', 0)
+    .on('mouseenter focus', (ev, d) => {
+      tip.style('display', null).text(`${d.q}: ${d.v.toFixed(1)}% (${d.k} of ${SR.fmtInt(d.n)} reviews)`)
+        .style('left', Math.min(W - 200, Math.max(0, x(d.q) - 60)) + 'px').style('top', Math.max(0, y(d.v) - 38) + 'px');
+    })
+    .on('mouseleave blur', () => tip.style('display', 'none'));
+  const first = data[0], last = data[data.length - 1];
+  [first, last].forEach((d, i) => svg.append('text').attr('x', x(d.q)).attr('y', y(d.v) - 10)
+    .attr('text-anchor', i ? 'end' : 'start').text(d.v.toFixed(1) + '%'));
+});
+
+const ALERT_LINES = {
+  'Fake jobs, recruiters or companies': 'fake job posts, and "recruiters" from companies that don\u2019t exist or are being impersonated',
+  'Asked for money, a fee or a deposit': 'requests for a registration fee, a "refundable" security deposit or a training payment to confirm a job',
+  'Contacted by call, email or message': 'calls, WhatsApp and email messages from "recruiters" for jobs you never applied to',
+  'Says the app doesn\u2019t verify or act': 'fake recruiters getting past job portals\u2019 checks',
+  "Says the app doesn't verify or act": 'fake recruiters getting past job portals\u2019 checks',
+  'Worried about personal data': 'requests for Aadhaar, PAN, bank details or OTPs before any interview'
+};
+const ASLI_URL = 'https://claude.ai/artifact/7dQidBfwMwMyXRzdpDGJcz';
+function draftAlert(pattern) {
+  const what = ALERT_LINES[pattern] || String(pattern).toLowerCase();
+  return `\u26a0\ufe0f Job-scam alert from your Placement Cell\n\nJob seekers are reporting ${what}.\n\nReal employers never ask you for money, an OTP or your bank details before a real interview and a written offer.\n\nGot a job message from someone you don\u2019t know? Check it in 5 seconds on AsliOffer: ${ASLI_URL}\n\nAlready paid? Call 1930 now or report at cybercrime.gov.in.`;
+}
+dash.draw('alert-pattern', (sel) => {
+  const r = SR.rows('patterns') || [];
+  const keep = sel.value;
+  sel.replaceChildren(...r.map((d) => new Option(d.pattern, d.pattern)));
+  if (keep && r.some((d) => d.pattern === keep)) sel.value = keep;
+  const box = document.getElementById('sr-alert-text');
+  if (box && sel.value) box.value = draftAlert(sel.value);
+  sel.onchange = () => { const b = document.getElementById('sr-alert-text'); if (b) b.value = draftAlert(sel.value); };
+});
+document.querySelectorAll('#sr-copy').forEach((btn) => btn.addEventListener('click', async () => {
+  const box = document.getElementById('sr-alert-text');
+  const ok = document.getElementById('sr-copied'), bad = document.getElementById('sr-copyfail');
+  try { await navigator.clipboard.writeText(box ? box.value : ''); if (ok) ok.hidden = false; if (bad) bad.hidden = true; }
+  catch (e) { if (bad) bad.hidden = false; if (ok) ok.hidden = true; if (box) box.select(); }
+}));
+
+dash.draw('latest-rows', (tb) => {
+  const st = SR.status('latest');
+  tb.replaceChildren();
+  if (st === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 5; td.textContent = 'This table could not load.'; return; }
+  const r = SR.rows('latest'); if (!r) return;
+  const fmtDate = d3.utcFormat('%d %b %Y');
+  r.forEach((d) => {
+    const tr = tb.insertRow(); tr.dataset.key = String(d.n);
+    const dt = new Date(d.date + 'T00:00:00Z');
+    tr.insertCell().textContent = isNaN(dt) ? d.date : fmtDate(dt);
+    tr.insertCell().textContent = d.app;
+    tr.insertCell().textContent = '★'.repeat(Math.max(0, Math.min(5, +d.stars || 0)));
+    tr.insertCell().textContent = d.patterns || '';
+    const ex = tr.insertCell(); ex.className = 'sr-ex'; ex.textContent = '“' + (d.excerpt || '') + '”';
+  });
+});
+</script>
+</main>
+<script>
+function runDraws(){for (const [n,f] of Object.entries(dash._draws)) document.querySelectorAll('[data-draw="'+n+'"]').forEach(el=>{try{f(el)}catch(e){console.error(n,e)}});}
+runDraws(); let _t; window.addEventListener("resize",()=>{clearTimeout(_t);_t=setTimeout(runDraws,200);});
+</script>
+</body>
+</html>
