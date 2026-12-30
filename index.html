@@ -62,6 +62,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
       <a class="btn dark" href="app/">Try AsliOffer →</a>
       <a class="btn light" href="radar/">Open the Scam Radar</a>
       <a class="btn ghost" href="https://claude.ai/artifact/7dQidBfwMwMyXRzdpDGJcz">AI version on Claude</a>
+      <a class="btn ghost" href="deck/Team_Akerlof_AsliOffer_Pitch_Deck.pdf">Pitch deck (PDF)</a>
     </div>
   </div>
 </header>
@@ -83,7 +84,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
   <div class="wrap media">
     <div>
       <h2>The 30-second ad</h2>
-      <p class="sub">Our pitch in half a minute.</p>
+      <p class="sub">Our pitch in half a minute, voiced by the team. Turn the sound on.</p>
       <video controls preload="metadata" playsinline poster="media/ad_poster.jpg" src="media/Team_Akerlof_AsliOffer_30s_ad.mp4"></video>
     </div>
     <div>
@@ -97,14 +98,14 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
 <section>
   <div class="wrap">
     <h2>What we found</h2>
-    <p class="sub">Voice of the customer from 24,000 Google Play reviews of six job apps (scraped 29 Dec 2026), and a before/after user test with 14 people (29–30 Dec 2026).</p>
+    <p class="sub">Voice of the customer from 24,000 Google Play reviews of six job apps (scraped 29 Dec 2026), and a before/after user test with 21 people (29–30 Dec 2026).</p>
     <div class="stats">
       <div class="stat"><div class="n">3.2%</div><p>of Internshala’s newest 4,000 reviews describe a job scam, the highest of six apps (1.4% across all 24,000)</p></div>
       <div class="stat"><div class="n">1.5★</div><p>average rating from job-scam reviewers, against 4.2★ for all reviews</p></div>
-      <div class="stat"><div class="n">12 of 14</div><p>user testers had received a suspicious job offer; 2 lost money, 7 gave away documents or personal data</p></div>
-      <div class="stat"><div class="n">59% → 61%</div><p>testers’ correct verdicts, alone → with AsliOffer: no real improvement yet</p></div>
+      <div class="stat"><div class="n">19 of 21</div><p>user testers had received a suspicious job offer; 4 lost money, 12 gave away documents or personal data</p></div>
+      <div class="stat"><div class="n">54→71%</div><p>correct verdicts, alone → with AsliOffer, for the 7 testers after our fixes (59% → 61% for the first 14, before them)</p></div>
     </div>
-    <p class="note"><b>What the user test taught us.</b> AsliOffer scored all four practice messages correctly, yet every wrong answer testers gave with it went against its verdict, and 9 of the 12 who tried a real message of their own said it got it wrong. Two problems to fix: getting people to act on the verdict, and tuning the rules on real messages. Already fixed: a plain verdict on top, one-tap test messages, a rule for big company names sent from Gmail, and no false alarm for ID requests at onboarding. Only 14% would be “very disappointed” without it (benchmark 40%), so we do not claim product–market fit.</p>
+    <p class="note"><b>What the user test taught us.</b> The first version didn’t help: AsliOffer scored all four practice messages correctly, yet none of the 22 wrong answers the first 14 testers gave with it followed its verdict, and 9 of the 12 who tried a real message of their own said it got it wrong. We fixed it that evening: a plain verdict on top, one-tap test messages, a rule for big company names sent from Gmail, and no false alarm for ID requests at onboarding. The seven testers after the fixes went from 54% to 71% right, and 5 of 7 said it judged a real message of their own right. Seven people in one evening prove nothing, and only 19% would be “very disappointed” without it (benchmark 40%), so we do not claim product–market fit; the campus pilot tests it on 1,000+ real checks.</p>
   </div>
 </section>
 
@@ -113,12 +114,13 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
     <h2>Everything in this repo</h2>
     <p class="sub">Notebooks run end to end; the data is what they produced.</p>
     <ul class="files">
+      <li><a href="https://github.com/Manny-18/asli-offer/tree/main/deck">deck/</a><span>The pitch deck, 30 slides, as PDF and PowerPoint</span></li>
       <li><a href="app/">app/</a><span>The AsliOffer MVP: one HTML file, no server</span></li>
       <li><a href="radar/">radar/</a><span>Scam Radar for placement cells, static copy</span></li>
       <li><a href="https://github.com/Manny-18/asli-offer/tree/main/notebooks">notebooks/</a><span>Play Store scraper (Colab) and VoC analysis, with outputs</span></li>
       <li><a href="https://github.com/Manny-18/asli-offer/tree/main/data">data/</a><span>24,000 reviews (reviewer names removed), Scam Radar tables, anonymous user-test responses</span></li>
       <li><a href="https://github.com/Manny-18/asli-offer/tree/main/analysis">analysis/</a><span>Job-scam review rules and the user-test analysis script</span></li>
-      <li><a href="https://github.com/Manny-18/asli-offer/tree/main/tests">tests/</a><span>21 test messages the checker must score right: run with Node</span></li>
+      <li><a href="https://github.com/Manny-18/asli-offer/tree/main/tests">tests/</a><span>28 test messages the checker must score right: run with Node</span></li>
       <li><a href="https://github.com/Manny-18/asli-offer/tree/main/form">form/</a><span>Apps Script that builds the user-test Google Form</span></li>
       <li><a href="https://github.com/Manny-18/asli-offer">README</a><span>How it works, how to run it, limits</span></li>
     </ul>

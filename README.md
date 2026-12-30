@@ -9,6 +9,8 @@ Paste any job message (WhatsApp, Telegram, SMS, email or an offer letter) and As
 - AsliOffer app: https://manny-18.github.io/asli-offer/app/
 - Scam Radar (placement cells): https://manny-18.github.io/asli-offer/radar/
 - AI version with the deep check (needs a Claude sign-in): https://claude.ai/artifact/7dQidBfwMwMyXRzdpDGJcz
+- Pitch deck: [PDF](deck/Team_Akerlof_AsliOffer_Pitch_Deck.pdf) · [PowerPoint](deck/Team_Akerlof_AsliOffer_Pitch_Deck.pptx) · [live on Claude](https://claude.ai/artifact/2NS6nm2B3UpgCv7fouqMaY)
+- 30-second ad: [media/Team_Akerlof_AsliOffer_30s_ad.mp4](media/Team_Akerlof_AsliOffer_30s_ad.mp4)
 
 The team is named after George Akerlof, whose "market for lemons" shows that when buyers can't tell good from bad, fakes drive out the genuine. Freshers' job market works the same way.
 
@@ -27,20 +29,26 @@ The team is named after George Akerlof, whose "market for lemons" shows that whe
 - Highest on Internshala, 3.2% of its reviews; foundit 2.3%, LinkedIn 1.0%, apna 0.8%, Naukri 0.7%, Indeed 0.6%.
 - Job-scam reviewers give 1.5★ against 4.2★ overall. Half describe fake jobs or recruiters; over a third mention money, a fee or a deposit.
 
-**User test (before/after, 14 people, 29–30 Dec 2026).** Each tester judged four practice messages (two scams, two genuine) alone, then again with AsliOffer.
-- Correct verdicts: 59% alone, 61% with AsliOffer, so no real improvement yet (McNemar exact p = 1.0).
-- AsliOffer itself scored all four messages correctly (65, 0, 65, 0), yet all 22 wrong answers given with it went against its verdict.
-- 9 of the 12 testers who tried a real message of their own said it got it wrong: 4 missed scams, 5 false alarms.
-- On their own, testers called genuine messages scams 39% of the time (36% with AsliOffer): the lemons problem in action.
-- 14% would be "very disappointed" without it (benchmark 40%): no product–market fit yet. Ease of use 3.8/5; 11 of 14 would pay something, 4 of 14 ₹199 or more a year.
-- 12 of 14 testers had received a suspicious job offer; 11 of 14 got theirs by email.
+**User test (before/after, 21 people, 29–30 Dec 2026).** Each tester judged four practice messages (two scams, two genuine) alone, then again with AsliOffer. Our fixes went live at 22:02 IST on 30 Dec, after the first 14 testers.
+
+| Group | Correct alone → with AsliOffer | McNemar exact p | Real message of their own: verdict matched | Ease of use |
+| --- | --- | --- | --- | --- |
+| First 14, before the fixes | 59% → 61% | 1.0 | 3 of 12 | 3.8 / 5 |
+| Next 7, after the fixes | 54% → 71% (7 answers turned right, 2 turned wrong) | 0.18 | 5 of 7 | 4.6 / 5 |
+| All 21 | 57% → 64% | 0.34 | 8 of 19 | 4.05 / 5 |
+
+- Before the fixes, AsliOffer scored all four messages correctly, yet none of the 22 wrong answers given with it followed its verdict (16 went the other way, 6 were "not sure"): people weren't acting on it.
+- On their own, testers called genuine messages scams 36% of the time: the lemons problem in action.
+- 19% would be "very disappointed" without it (benchmark 40%): no product–market fit yet. 17 of 21 would pay something; 5 of 21 would pay ₹199 or more a year, and ₹99 was the most common answer (8).
+- 19 of 21 testers had received a suspicious job offer; 14 of 21 got theirs by email.
+- The seven after the fixes answered within one evening, so this is an early signal, not proof.
 
 **Fixed after the test (30 Dec 2026):**
 - A plain verdict on top of every result ("Likely scam", "Could be a scam", "No scam signs found") and the top two reasons, because the test asked "real or scam?" and the old result only said "High risk" or "Low risk".
 - One-tap test messages (buttons "Test 1–4", or `app/?m=1` to `?m=4`), so the next test does not depend on copy and paste.
 - A new rule: a big company name (TCS, Infosys, Amazon and others) together with a free email address is flagged as likely impersonation.
 - ID or bank details asked for at onboarding, after an offer, no longer raise a warning, unless money or an OTP is also asked for.
-- On 7 new test messages (`tests/accuracy_cases.json`) the old rules got 6 right and rated two impersonations only "Be careful"; the new rules get all 7 and rate them "High risk". These are messages we wrote, so the real check is the next user test.
+- On 7 new test messages (`tests/accuracy_cases.json`) the old rules got 6 right and rated two impersonations only "Be careful"; the new rules get all 7 and rate them "High risk". These are messages we wrote; the seven testers after the fixes are the first real check.
 
 **Next:** check where offers arrive (forward-to-check by email and WhatsApp), a "Report a wrong verdict" button, retune the rules on consented real messages, and record the score each tester saw in the next test.
 
@@ -54,6 +62,7 @@ notebooks/        Team_Akerlof_VoC_Scraper.ipynb (Colab) and Team_Akerlof_VoC_An
 data/             aslioffer_voc_2026-12-29.zip (reviews, reviewer names removed), scam-radar/ tables,
                   user-test/ anonymous responses (no names or emails) and the analysis summary
 analysis/         voc_rules.py (job-scam review rules), analyse_form.py (user-test analysis)
+deck/             pitch deck as PDF and PowerPoint (30 slides: 26 main, 3 appendix, sources)
 tests/            score.js runs the page's own scoring code: cases.json (15), game_cases.json (6), accuracy_cases.json (7)
 form/             Apps Script that builds the user-test Google Form
 media/            30-second ad, screenshots
@@ -71,7 +80,7 @@ media/            30-second ad, screenshots
 
 - The instant check spots known warning signs; a low score is not a guarantee, and AsliOffer never calls a message "safe".
 - Reviews show only what happens inside job apps, not the calls and messages that reach students outside them.
-- The user test is small (14 people, half of them MBA students) and used practice messages we wrote.
+- The user test is small (21 people, 8 of them MBA students) and used practice messages we wrote; only 7 used the fixed version.
 - AsliOffer never names a company as fraudulent.
 
 ## Team
