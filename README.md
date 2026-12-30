@@ -16,7 +16,7 @@ The team is named after George Akerlof, whose "market for lemons" shows that whe
 
 | Layer | Status | What it does |
 | --- | --- | --- |
-| Instant check | Built, free | 11 weighted warning signs in English and Hinglish (fees, "like and earn" tasks, OTP or UPI PIN requests, no interview, move to WhatsApp or Telegram, free email domains and more). Runs in the browser; nothing is uploaded or stored. A request for money or an OTP is High risk on its own. |
+| Instant check | Built, free | 12 weighted warning signs in English and Hinglish (fees, "like and earn" tasks, OTP or UPI PIN requests, no interview, move to WhatsApp or Telegram, free email domains, a big company name sent from a free email address and more). Leads with a plain verdict: "Likely scam", "Could be a scam" or "No scam signs found". Runs in the browser; nothing is uploaded or stored. A request for money or an OTP is High risk on its own. |
 | AI deep check | Built, beta | Claude reads a screenshot or the text, quotes the risky words and searches the web for the company, website and phone number, with links. Runs only inside Claude, under the user's own account, and always shows the instant score beside its view. |
 | Scam Radar | Prototype | A dashboard for placement cells: where job-scam complaints show up, what goes wrong, the trend, the latest reports, and a one-tap WhatsApp alert for the batch. Runs today on our review data; in a pilot it would count students' checks anonymously. |
 
@@ -35,7 +35,14 @@ The team is named after George Akerlof, whose "market for lemons" shows that whe
 - 14% would be "very disappointed" without it (benchmark 40%): no product–market fit yet. Ease of use 3.8/5; 11 of 14 would pay something, 4 of 14 ₹199 or more a year.
 - 12 of 14 testers had received a suspicious job offer; 11 of 14 got theirs by email.
 
-**What we change next:** check where offers arrive (forward-to-check by email and WhatsApp), a "Report a wrong verdict" button, retune the rules on consented real messages, and record the score each tester saw in the next test.
+**Fixed after the test (30 Dec 2026):**
+- A plain verdict on top of every result ("Likely scam", "Could be a scam", "No scam signs found") and the top two reasons, because the test asked "real or scam?" and the old result only said "High risk" or "Low risk".
+- One-tap test messages (buttons "Test 1–4", or `app/?m=1` to `?m=4`), so the next test does not depend on copy and paste.
+- A new rule: a big company name (TCS, Infosys, Amazon and others) together with a free email address is flagged as likely impersonation.
+- ID or bank details asked for at onboarding, after an offer, no longer raise a warning, unless money or an OTP is also asked for.
+- On 7 new test messages (`tests/accuracy_cases.json`) the old rules got 6 right and rated two impersonations only "Be careful"; the new rules get all 7 and rate them "High risk". These are messages we wrote, so the real check is the next user test.
+
+**Next:** check where offers arrive (forward-to-check by email and WhatsApp), a "Report a wrong verdict" button, retune the rules on consented real messages, and record the score each tester saw in the next test.
 
 ## Repository
 
@@ -47,7 +54,7 @@ notebooks/        Team_Akerlof_VoC_Scraper.ipynb (Colab) and Team_Akerlof_VoC_An
 data/             aslioffer_voc_2026-12-29.zip (reviews, reviewer names removed), scam-radar/ tables,
                   user-test/ anonymous responses (no names or emails) and the analysis summary
 analysis/         voc_rules.py (job-scam review rules), analyse_form.py (user-test analysis)
-tests/            score.js + cases.json (15 rule tests), score_game.js + game_cases.json (6 game messages)
+tests/            score.js runs the page's own scoring code: cases.json (15), game_cases.json (6), accuracy_cases.json (7)
 form/             Apps Script that builds the user-test Google Form
 media/            30-second ad, screenshots
 ```
@@ -55,7 +62,7 @@ media/            30-second ad, screenshots
 ## Run it yourself
 
 - **App:** open `app/index.html` in any browser. No build, no server.
-- **Rule tests:** `node tests/score.js app/index.html` and `node tests/score_game.js app/index.html` (expect 15/15 and 6/6).
+- **Rule tests:** `node tests/score.js app/index.html`, `node tests/score_game.js app/index.html` and `node tests/score.js app/index.html tests/accuracy_cases.json` (expect 15/15, 6/6 and 7/7).
 - **Scraper:** open `notebooks/Team_Akerlof_VoC_Scraper.ipynb` in Google Colab and choose Runtime → Run all. It uses `google-play-scraper` and saves the CSVs.
 - **Analysis:** run `notebooks/Team_Akerlof_VoC_Analysis.ipynb` with the files from `data/aslioffer_voc_2026-12-29.zip` beside it.
 - **User-test analysis:** `python3 analysis/analyse_form.py data/user-test/responses_2026-12-30.csv`

@@ -64,11 +64,13 @@ input[type=text]{width:100%;min-height:44px;border:2px solid var(--line);border-
      <button type="button" data-s="0">WhatsApp task offer</button>
      <button type="button" data-s="1">Offer letter with a fee</button>
      <button type="button" data-s="2">Campus recruiter email</button></div>
+    <div class="chips"><span class="hint" style="margin:0">User-test messages:</span>
+     <button type="button" data-t="0">Test 1</button><button type="button" data-t="1">Test 2</button><button type="button" data-t="2">Test 3</button><button type="button" data-t="3">Test 4</button></div>
     <p class="hint" style="margin-top:14px;font-size:15px"><a href="#play" style="color:inherit;font-weight:700">New: can you spot the scam? Play 6 quick rounds ↓</a></p>
     <p class="hint">Samples are written by Team Akerlof for testing, not real messages.</p>
    </form>
    <div class="card" id="res" aria-live="polite">
-    <div id="empty"><div class="big" style="font-size:44px">Your result shows here</div><p class="hint" style="font-size:15px">AsliOffer looks for 11 warning signs that job seekers and Indian cyber-safety agencies report most often, such as fees, "like and earn" tasks, and moving the chat to Telegram.</p></div>
+    <div id="empty"><div class="big" style="font-size:44px">Your result shows here</div><p class="hint" style="font-size:15px">AsliOffer looks for 12 warning signs that job seekers and Indian cyber-safety agencies report most often, such as fees, "like and earn" tasks, and moving the chat to Telegram.</p></div>
     <div id="out" hidden></div>
    </div>
   </div>
@@ -151,6 +153,8 @@ input[type=text]{width:100%;min-height:44px;border:2px solid var(--line);border-
 
 <style>
 .score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#out p.vd{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:40px;line-height:1.05;margin:0 0 4px}
+#out p.why{margin:0 0 8px;font-weight:600;font-size:16px}
 .score .big{font-size:96px}
 .lvl{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:28px}
 .meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0 16px}
@@ -231,7 +235,13 @@ Thank you for applying to the Business Analyst role through our careers page. Yo
 Best regards,
 Campus Recruitment Team`];
 const SENDERS = ["+91 98xxxxxx21 (WhatsApp)", "hr.offers.department@gmail.com", ""];
+const TESTS = [
+ 'Hello, ShopKart partner hiring for part time online job. Give 5-star ratings to products and get Rs 150 per task. Daily earning Rs 2500+. WhatsApp me to start: wa.me/919800000000',
+ "Hi Rahul, I'm Neha from Talent Acquisition at Finlytics. We saw your profile for the Business Analyst Intern role. If interested, please apply on our careers page (finlytics.com/careers). The process has an online assessment and two interview rounds. No fee is charged at any stage.",
+ 'Congratulations! Your profile is shortlisted for Customer Support Executive at a reputed MNC in Bangalore. Salary 32,000 per month. Direct joining, no interview. Pay Rs 2,500 registration fee to confirm your joining letter and send the payment screenshot on WhatsApp.',
+ 'Dear candidate, thank you for attending the pre-placement talk on campus. Shortlisted students will receive the aptitude test link from careers@brightpath.in by Friday. Please bring your college ID and two copies of your resume to the interview.'];
 
+/*SCORING-START*/
 const RULES = [
  {id:"fee", name:"Asks you to pay", w:35, why:"Real employers never charge for a job, an interview, training, an ID card or a joining kit.",
   re:/\b(registration|security|processing|joining|training|onboarding|verification|refundable|interview)\s+(security\s+)?(fee|fees|charges?|deposit|amount)\b|\bpay\s+(a\s+)?(₹|rs\.?|inr)?\s?\d[\d,]*(?![\d,]*\s*(\/-\s*)?(per\s+(annum|month|year)|p\.?\s?a\b|lpa|ctc|a\s+(month|year)|monthly|annually|yearly))|\b(send|transfer|deposit)\s+(₹|rs\.?|inr)\s?\d[\d,]*|\b(₹|rs\.?|inr)\s?\d[\d,]*\s*(only|fee|deposit|charges?)\b|\b(kit|laptop|uniform|visa|id card)\s+(fee|charges?|deposit)\b|\b\d[\d,]*\s*(₹|rs\.?|rupees|rupaye|rupay)?\s*(bhejo|bhej do|bhejna|jama karo|jama karna|pay karo|pay karna|dena hoga|dene honge)\b|\b(fee|fees|charges?|deposit)\b[^.\n]{0,25}\b(bhejo|bhej do|jama karo|pay karo|dena hoga|dene honge|bharo|bharna)\b|\b(send|transfer|pay|bhejo|bhej do)\b[^.\n]{0,40}\b(via|through|on|pe|par)\s+(gpay|google pay|phonepe|paytm|upi)\b/gi},
@@ -253,9 +263,13 @@ const RULES = [
   re:/\b[\w.+-]+@(gmail|yahoo|outlook|hotmail|rediffmail|ymail|proton(mail)?)\.(com|in|co\.in|me)\b/gi},
  {id:"link", name:"Short links, odd websites or an app to install", w:15, why:"Short links hide where they lead, and installing an APK can hand your phone to scammers.",
   re:/\b(bit\.ly|tinyurl\.com|cutt\.ly|rb\.gy|shorturl\.at|is\.gd|t\.ly)\/\S+|\S+\.apk\b|\bdownload (this|the|our) app\b|https?:\/\/\S+\.(xyz|top|click|online|site|live|icu|buzz|shop)\b/gi},
+ {id:"brandfree", name:"Big company name, free email address", w:30, why:"TCS, Infosys, Amazon and other large firms hire only from their own email domain. A famous name sent from Gmail or Yahoo is a classic impersonation scam.", re:null},
  {id:"abroad", name:"Overseas job with visa or travel fees", w:20, why:"India's Ministry of External Affairs has warned about fake jobs in Cambodia, Laos and Myanmar that trap people in scam centres.",
   re:/\b(cambodia|laos|myanmar)\b|\bvisa\s+(processing\s+)?(fee|charges)\b|\bair\s?ticket\s+(fee|charges)\b/gi}
 ];
+const BRAND_RE = /\b(tcs|tata consultancy|infosys|wipro|hcl(tech)?|tech mahindra|accenture|cognizant|capgemini|deloitte|kpmg|pwc|ernst (&|and) young|amazon|flipkart|ibm|reliance|airtel|hdfc bank|icici bank|axis bank|state bank of india|zomato|swiggy|genpact|concentrix|teleperformance)\b/gi;
+const FREE_MAIL_RE = /\b[\w.+-]+@(gmail|yahoo|outlook|hotmail|rediffmail|ymail|proton(mail)?)\.(com|in|co\.in|me)\b/gi;
+const ONBOARD_RE = /\b(after (you )?(accept(ing)?|acceptance of) (the|your|this) offer|offer letter (is )?attached|joining formalities|onboarding (portal|formalities|form)|(following|after) (your|the) (final )?interviews?|as discussed in (your|the) (final )?interview)\b/i;
 const GREEN = [
  {name:"Describes a proper selection process", w:-10, re:/\b(online assessment|assessment test|technical round|hr round|interview round|aptitude test)\b/gi},
  {name:"Refers to an interview you already had", w:-10, re:/\b(after|following) (your|the) (interview|interviews|assessment)\b|\bas discussed in (your|the) (final )?interview\b/gi},
@@ -270,10 +284,24 @@ function scan(text, sender){
   const all = text + "\n" + sender;
   const hits = [], greens = [], ranges = [];
   for (const r of RULES){
+    if (!r.re) continue;
     const m = [...all.matchAll(r.re)];
     if (!m.length) continue;
     hits.push({...r, found:[...new Set(m.map(x => x[0].trim()))].slice(0,3)});
-    for (const x of m) if (x.index < text.length) ranges.push([x.index, Math.min(text.length, x.index + x[0].length)]);
+    for (const x of m) if (x.index < text.length) ranges.push([x.index, Math.min(text.length, x.index + x[0].length), r.id]);
+  }
+  // A famous company name together with a free email address: impersonation
+  const brands = [...all.matchAll(BRAND_RE)], frees = [...all.matchAll(FREE_MAIL_RE)];
+  if (brands.length && frees.length){
+    const r = RULES.find(x => x.id === "brandfree");
+    hits.push({...r, found:[brands[0][0].trim(), frees[0][0].trim()]});
+    for (const x of brands) if (x.index < text.length) ranges.push([x.index, Math.min(text.length, x.index + x[0].length), "brandfree"]);
+  }
+  // Documents asked for at onboarding, after an offer, are normal: drop that warning unless money or an OTP is asked for
+  let onboarding = null;
+  if (ONBOARD_RE.test(all) && !hits.some(h => h.id === "fee" || h.id === "secret" || h.id === "brandfree")){
+    const i = hits.findIndex(h => h.id === "idbank");
+    if (i >= 0){ onboarding = hits.splice(i, 1)[0]; for (let k = ranges.length - 1; k >= 0; k--) if (ranges[k][2] === "idbank") ranges.splice(k, 1); }
   }
   for (const g of GREEN){
     const m = [...all.matchAll(g.re)];
@@ -283,8 +311,10 @@ function scan(text, sender){
   score = Math.max(0, Math.min(100, score));
   const floor = hits.some(h => h.id === "fee" || h.id === "secret");
   if (floor) score = Math.max(score, 55);
+  if (onboarding) greens.push({name:"Asks for documents at onboarding, after an offer: normal", w:0, found:onboarding.found});
   return {score, hits, greens, ranges, floor};
 }
+/*SCORING-END*/
 
 function marked(text, ranges){
   ranges.sort((a,b) => a[0]-b[0]);
@@ -296,9 +326,9 @@ function marked(text, ranges){
 }
 
 function level(score){
-  if (score >= 55) return {name:"High risk", note:"This looks like a job scam.", color:"var(--red)"};
-  if (score >= 25) return {name:"Be careful", note:"Several warning signs. Verify before you reply.", color:"var(--amber)"};
-  return {name:"Low risk", note:"No common scam signs found. Still verify the company.", color:"var(--ok)"};
+  if (score >= 55) return {name:"High risk", verdict:"Likely scam", note:"Don’t pay anything or share an OTP, ID or bank details.", color:"var(--red)"};
+  if (score >= 25) return {name:"Be careful", verdict:"Could be a scam", note:"Several warning signs. Verify the company before you reply.", color:"var(--amber)"};
+  return {name:"Low risk", verdict:"No scam signs found", note:"Looks like a normal hiring message. Still confirm the company before you share documents.", color:"var(--ok)"};
 }
 
 function nextSteps(score){
@@ -321,6 +351,8 @@ function render(text, sender){
   const greens = r.greens.map(g => `<li><span class="w">${g.w}</span><b>${esc(g.name)}</b>Found: ${g.found.map(f => "<q>"+esc(f)+"</q>").join(", ")}</li>`).join("");
   $("empty").hidden = true; $("out").hidden = false;
   $("out").innerHTML = `
+   <p class="vd" style="color:${L.color}">${esc(L.verdict)}</p>
+   ${r.hits.length ? `<p class="why">Why: ${r.hits.slice(0,2).map(h => esc(h.name)).join(" · ")}</p>` : ""}
    <div class="score"><span class="big" style="color:${L.color}">${r.score}</span><span class="lvl" style="color:${L.color}">${L.name}</span></div>
    <div class="meter"><i style="width:${r.score}%;background:${L.color}"></i></div>
    <p style="margin:0 0 12px;font-weight:600">${esc(L.note)}</p>
@@ -339,7 +371,7 @@ function render(text, sender){
     requestAnimationFrame(step);
   }
   $("copy").addEventListener("click", async () => {
-    const t = `AsliOffer check: ${r.score}/100, ${L.name}. ` + (r.hits.length ? "Warning signs: " + r.hits.map(h => h.name).join("; ") + "." : "No common warning signs.");
+    const t = `AsliOffer check: ${L.verdict} (${r.score}/100, ${L.name}). ` + (r.hits.length ? "Warning signs: " + r.hits.map(h => h.name).join("; ") + "." : "No common warning signs.");
     try { await navigator.clipboard.writeText(t); $("copied").textContent = "Copied"; } catch(e){ $("copied").textContent = "Copy is blocked here: select the text above instead."; }
   });
   if (window.matchMedia("(max-width:860px)").matches) $("res").scrollIntoView({behavior:"smooth", block:"start"});
@@ -353,6 +385,9 @@ $("clear").addEventListener("click", () => { $("msg").value = ""; $("sender").va
 document.querySelectorAll("[data-s]").forEach(b => b.addEventListener("click", () => {
   const i = +b.dataset.s; $("msg").value = SAMPLES[i]; $("sender").value = SENDERS[i]; render(SAMPLES[i], SENDERS[i]);
 }));
+const runTest = i => { $("msg").value = TESTS[i]; $("sender").value = ""; render(TESTS[i], ""); };
+document.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => runTest(+b.dataset.t)));
+{ const m = (location.search + location.hash).match(/[?&#]m=([1-4])\b/); if (m) runTest(+m[1] - 1); }
 
 const GAME = [
  {from:"WhatsApp · unknown number", scam:true, text:"Hi! ShopNest is hiring for work from home. Like 3 YouTube videos and earn Rs 150 each. Daily income Rs 3,000. Join our Telegram group to start: t.me/shopnest_tasks", tip:"Paid likes and a Telegram group are the classic task scam: small payouts first, then they ask you to \"invest\"."},

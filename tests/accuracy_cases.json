@@ -1,0 +1,9 @@
+[
+ {"id": "fix: TCS name from Gmail with a fee", "scam": true, "text": "Greetings from TCS HR team. You are selected for the role of Process Associate without interview. CTC Rs 4.2 LPA. To confirm your joining, pay Rs 2,500 refundable training fee today. Send documents to hr.tcs.recruitment@gmail.com"},
+ {"id": "fix: TCS name from Gmail, no fee", "scam": true, "text": "Greetings from TCS HR. You have been shortlisted for Process Associate. Share your Aadhaar and PAN with hr.tcs.careers@gmail.com to receive your offer letter."},
+ {"id": "fix: Infosys name from Yahoo, Telegram", "scam": true, "text": "Infosys is hiring for work from home data entry. Send your resume to infosys.hr.desk@yahoo.com and join our Telegram group for details."},
+ {"id": "fix: onboarding words but a fee", "scam": true, "text": "Your offer letter is attached. Complete joining formalities by paying Rs 3,000 verification fee and sharing your bank account details."},
+ {"id": "fix: genuine small firm, PAN at onboarding", "scam": false, "sender": "studio.nine.hr@gmail.com", "text": "Hi Karan, your offer letter is attached. To complete joining formalities, please share your PAN card and bank account details for your salary. Welcome aboard! Meera, Studio Nine"},
+ {"id": "fix: genuine Gmail recruiter mentions Microsoft Excel", "scam": false, "text": "Hi, we are a small accounts firm in Dwarka hiring a junior analyst. Good Microsoft Excel skills needed. Interview at our office on Monday. Reply to sharma.accounts@gmail.com"},
+ {"id": "fix: genuine Deloitte onboarding from own domain", "scam": false, "sender": "campus@deloitte.com", "text": "Dear Ananya, following your final interview, we are pleased to offer you the Analyst role at Deloitte. Please complete the background verification form on our onboarding portal and share your PAN card."}
+]
